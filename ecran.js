@@ -5,7 +5,7 @@ const fleur = t => `<div class="fleur">${rosace}${[t.pilier, ...t.c].filter(c =>
 function corps(m) {
   const t = m.t, v = m.vue || {};
   switch (m.mode) {
-    case 'titre': return `<div class="scene0"><div class="pays"></div><div class="rid"></div><div class="nom0"><h1>Ederlezi</h1><p>Un hommage à Chimères</p></div></div>`;
+    case 'titre': return `<div class="scene0"><div class="pays"></div><div class="rid"></div><div class="nom0"><h1>Ederlezi</h1><p>Un hommage à Chimères,<small>le jeu de rôle de <span style="white-space:nowrap">Jean-Luc Bizien</span>, Valérie&nbsp;Bizien, Frédéric&nbsp;Weil et Stéphane&nbsp;Adamiak</small></p></div></div>`;
     case 'dragons': return `<div class="troupe">${m.dragons.map(d => carte(faceDragon(d), '', { e: COULEURS.Dragon })).join('')}</div>`;
     case 'image': return `<img class="photo" src="${m.image}" alt="">`;
     case 'souvenir': return `<div class="souv"><div class="une">${carte(faceLame(v.n, v.env), '', { e: COULEURS.Lame })}</div><div><p class="qui">${esc(v.nom)}</p><p class="an">${v.an}</p>${v.dit ? `<p class="dit">« ${esc(v.dit)} »</p>` : ''}</div></div>`;

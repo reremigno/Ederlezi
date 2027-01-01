@@ -1,6 +1,8 @@
 # Ederlezi, console du conteur
 
-Un hommage à *Chimères*. Jeu de rôle au tarot d’Aurélien Cador.
+Un hommage à *Chimères*, le jeu de rôle de Jean-Luc Bizien, Valérie Bizien, Frédéric Weil et Stéphane Adamiak (Multisim, 1994). Jeu amateur gratuit, sans lien avec les auteurs ni l’éditeur.
+
+Jeu de rôle au tarot d’Aurélien Cador.
 
 > Ce dépôt contient tous les secrets de la campagne. Joueurs, passez votre chemin.
 
