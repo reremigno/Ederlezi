@@ -37,10 +37,21 @@ function secret(c) {
   s.hidden = false; s.dataset.id = c.id + (joue || '');
   if (c.t === 'lame') s.innerHTML = fr(!joue ? `<p class="it">Ne montre ton écran à personne.</p><div data-lever role="button" tabindex="0" aria-label="Soulever la carte">${carte(faceDos(), faceLame(c.n, c.env), { e: COULEURS.Lame })}</div><p id="apres">Soulève cette carte.</p><div class="rang" id="choixL" hidden><button class="b plein" data-r="jouer">La jouer</button><button class="b" data-r="reposer">La reposer</button></div>`
     : `${carte(faceLame(c.n, c.env), '', { e: COULEURS.Lame })}<p>Montre-la à tous. ${esc(c.sur)} t’appartient, le temps d’une scène.</p><p class="it">${esc(c.e)}<br>ou<br>${esc(c.v)}</p><button class="b" data-r="fin">Refermer</button>`);
+  else if (c.t === 'savoir') { const g = k => Object.entries(SAVOIRS[k]).map(([t, l]) => `<h3>${t}</h3><div class="puces">${l.map(n => `<button class="b" data-sv="${k}" data-n="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div>`).join('') + `<div class="puces" data-mien="${k}"></div><div class="rang"><input data-autre="${k}" maxlength="60" placeholder="Autre chose…" aria-label="Autre chose"><button class="b" data-plus="${k}">Ajouter</button></div>`;
+    s.innerHTML = fr(`<div class="quies"><h2>Qu’as-tu appris ?</h2>${g('apt')}<h2>Que fais-tu sans réfléchir ?</h2>${g('tal')}<h2>Que sens-tu que les autres ne sentent pas ?</h2><textarea id="rep" maxlength="300" aria-label="Ce que je sens"></textarea><p class="it" id="combien"></p><button class="b plein" id="dire" disabled>C’est moi</button></div>`); compter(); }
   else s.innerHTML = fr(`<p class="mot it">${esc(c.x)}</p><textarea id="rep" placeholder="${c.t === 'offre' ? 'Ma question…' : 'Répondre, ou non…'}" aria-label="Réponse"></textarea><div class="rang">${c.t === 'offre' ? '<button class="b plein" data-r="oui">J’accepte</button><button class="b" data-r="non">Je refuse</button>' : '<button class="b plein" data-r="dit">Répondre</button><button class="b" data-r="fin">Me taire</button>'}</div>`);
+}
+/* Deux à quatre réponses, une au moins de chaque côté : le reste va à ce qu’il sent. */
+const pris = k => $$(`#secret [data-sv="${k}"][aria-pressed=true]`).map(b => b.dataset.n);
+function compter() { const a = pris('apt').length, t = pris('tal').length, ok = a && t && a + t <= 4; $('#dire').disabled = !ok; $('#combien').textContent = a + t > 4 ? 'C’est trop. Quatre, pas plus.' : !a || !t ? 'Choisis au moins une réponse à chaque question.' : a + t < 4 ? 'Tu peux en prendre encore. Moins tu en prends, plus tu sens.' : 'Voilà qui tu es.'; }
+function savoirs(e) {
+  const b = e.target.closest('[data-sv]'), p = e.target.closest('[data-plus]'); if (b) { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); b.classList.toggle('sel'); compter(); return true; }
+  if (p) { const k = p.dataset.plus, i = $(`[data-autre="${k}"]`), n = i.value.trim(); if (n) { const x = document.createElement('button'); x.className = 'b sel'; x.dataset.sv = k; x.dataset.n = n; x.setAttribute('aria-pressed', 'true'); x.textContent = n; $(`[data-mien="${k}"]`).append(x); i.value = ''; compter(); } return true; }
+  if (e.target.id === 'dire') { const c = M.d.conf; if (LIEN) LIEN.envoyer(ACCES.d + '.r', { la: Date.now(), rep: { id: c.id, c: 'savoir', x: $('#rep').value.trim(), apt: pris('apt'), tal: pris('tal') } }); clore(c.id); return true; }
 }
 const clore = id => { clos = id; ecrire('ederlezi-clos', id); joue = null; $('#secret').hidden = true; };
 document.addEventListener('click', e => {
+  if (savoirs(e)) return;
   const v = e.target.closest('[data-v]'); if (v) { volet = v.dataset.v; zoom = null; dessiner(); return scrollTo(0, 0); }
   if (e.target.closest('[data-tour]')) { tourne = !tourne; return $('.maCarte .carte').classList.toggle('tournee', tourne); }
   if (e.target.closest('[data-lever]')) { $('#secret .carte').classList.add('tournee'); $('#apres').textContent = 'Maintenant, ou jamais.'; $('#choixL').hidden = false; return; }
