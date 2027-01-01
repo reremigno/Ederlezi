@@ -134,7 +134,7 @@ function ficheCh(id) {
    ${s.l != null ? `<details ${s.montree ? 'open' : ''}><summary>La Lame est révélée</summary><div><p class="petit doux">Un seul joueur la voit, sur son téléphone. Il la joue maintenant, ou la repose.</p>${opts ? `<label class="ch"><span>Qui a retourné la dernière carte ?</span><select id="quiV">${opts}</select></label><button class="b plein" data-a="montrer">La montrer à lui seul</button>` : ''}<div class="rang" style="margin-top:10px"><button class="b" data-a="jouee">Il la joue</button><button class="b" data-a="reposee">Il la repose</button>${s.l === 0 ? '<button class="b" data-a="chasser">Le Mat est chassé</button>' : ''}</div><p class="petit doux">${CLES.includes(s.l) ? 'Jouée, la clé sert ou se perd, et la chimère demeure.' : 'Jouée, la Lame est retirée de la campagne et la chimère disparaît.'}</p></div></details>` : ''}
    <details><summary>Corriger à la main</summary><div><label class="ch"><span>Lame sous cette chimère, si vous distribuez de vraies cartes</span><select data-m="lameSous"><option value="">aucune, chimère creuse</option>${LAMES.filter(l => !PILIERS.includes(l.n)).map(l => `<option value="${l.n}" ${s.l === l.n ? 'selected' : ''}>${l.n} ${esc(l.nom)}</option>`).join('')}</select></label><button class="b" data-a="sens">${s.env ? 'Remettre à l’endroit' : 'Mettre à l’envers'}</button></div></details>`;
   if (!pil) h += feuCh(s);
-  if (EX && EX.id === id) h += exploit(s.l);
+  if (EX && EX.id === id) h += exploit(Math.min(21, s.l + (EX.plus || 0)));
   return h;
 }
 /* Le surplus d’Essence, confié à une chimère rencontrée. */
@@ -154,7 +154,8 @@ function exploit(cible) {
   const verdict = rien ? 'Aucune carte retournée' : ec === 0 ? 'Chimérique' : t < cible ? 'Il en faut plus' : 'C’est trop';
   const suite = rien ? '' : ec === 0 ? (EX.cible ? 'Le monde plie.' : 'Il regarde la Lame, seul.') : `Si tout le monde passe : ${ec <= 2 ? (cible === 0 && !EX.cible ? 'réussite, le Mat reste caché et murmure' : 'réussite, avec un prix') : ec <= 5 ? 'échec' : 'désastre'}. En danger, ${ec} point${ec > 1 ? 's' : ''} d’Essence à se partager.`;
   const bt = (v, l) => `<button class="b" data-a="carteEx" data-v="${v}">${l}</button>`;
-  return `<div class="tirage"><div class="rang"><button class="b ${EX.autre ? '' : 'sel'}" data-a="coul" data-o="">${esc(R().couleur)}</button><button class="b ${EX.autre ? 'sel' : ''}" data-a="coul" data-o="1">Autre couleur</button></div><div class="touches">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => bt(n, n)).join('')}</div><div class="touches fig">${[['Valet', 1], ['Cavalier', 2], ['Dame', 3], ['Roi', 5]].map(([n, v]) => bt(v, n + ' +')).join('')}${[['Valet', 1], ['Cavalier', 2], ['Dame', 3], ['Roi', 5]].map(([n, v]) => bt(-v, n + ' −')).join('')}</div>
+  const plus = EX.cible ? '' : `<div class="rang"><span>Relever la cible</span><span class="pas"><button data-a="plusEx" data-d="-1" aria-label="Moins">−</button><output>${EX.plus || 0}</output><button data-a="plusEx" data-d="1" aria-label="Plus">+</button></span><span class="petit doux">colère d’une foule, Essence d’un Dragon</span></div>`;
+  return `<div class="tirage">${plus}<div class="rang"><button class="b ${EX.autre ? '' : 'sel'}" data-a="coul" data-o="">${esc(R().couleur)}</button><button class="b ${EX.autre ? 'sel' : ''}" data-a="coul" data-o="1">Autre couleur</button></div><div class="touches">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => bt(n, n)).join('')}</div><div class="touches fig">${[['Valet', 1], ['Cavalier', 2], ['Dame', 3], ['Roi', 5]].map(([n, v]) => bt(v, n + ' +')).join('')}${[['Valet', 1], ['Cavalier', 2], ['Dame', 3], ['Roi', 5]].map(([n, v]) => bt(-v, n + ' −')).join('')}</div>
   <p class="verdict">${verdict}</p><p>Total ${t}, cible ${cible}. ${suite}</p>${EX.h.length ? `<p class="petit doux">${EX.h.map(x => x.v + (x.a ? ' (hors couleur)' : '')).join(', ')}</p><div class="rang"><button class="b" data-a="reprendreEx">Reprendre la dernière</button><button class="b" data-a="viderEx">Nouvel exploit</button></div>` : ''}</div>`;
 }
 
@@ -287,12 +288,13 @@ const A = {
   reposee: () => maj(e => { const x = e.etats[e.roy].ch[U.sel], n = x.l; x.connu = true; x.montree = false; e.dragons.forEach(d => { if (d.conf && d.conf.n === n && d.conf.t === 'lame') d.conf = null; }); }),
   chasser: () => maj(e => { const x = e.etats[e.roy].ch[U.sel]; x.chasse = x.perdue = x.connu = true; e.etats[e.roy].anach = []; }),
   monde: () => { const o = U.sel === 'monde'; U.sel = o ? null : 'monde'; EX = null; rendre(); if (!o) $('#fiche').scrollIntoView({ block: 'nearest' }); },
+  plusEx: b => { EX.plus = Math.max(0, (EX.plus || 0) + +b.dataset.d); rendre(); },
   palier: b => { const p = PALIERS[+b.dataset.i]; EX = { id: 'monde', h: [], autre: false, cible: p[0] + alea(p[1] - p[0] + 1) }; rendre(); $('.tirage').scrollIntoView({ block: 'end', behavior: 'smooth' }); },
   redresser: () => { const d = dragon($('#quiR').value), j = d.jouee; EX.fait = true; maj(() => { dragon(d.id).jouee = false; }); dire(j ? `La Lame de ${d.nom || 'ce joueur'} est redressée. Elle peut resservir.` : `${d.nom || 'Ce joueur'} peut jouer sa Lame maintenant, sans la retourner.`); },
   confier: () => { const i = $('#quiF').value, c = R().chimeres[U.sel]; maj(e => { const d = e.dragons.find(x => x.id === i); d.reste--; e.etats[e.roy].ch[U.sel].feu = { de: d.nom }; }); dire(`Un point brille sur ${c.nom}.`); },
   feuUse: () => maj(e => { const f = e.etats[e.roy].ch[U.sel].feu; f.usa = !f.usa; }),
   exploit: () => { EX = EX ? null : { id: U.sel, h: [], autre: false }; rendre(); if (EX) $('.tirage').scrollIntoView({ block: 'end', behavior: 'smooth' }); }, coul: b => { EX.autre = !!b.dataset.o; rendre(); },
-  carteEx: b => { const v = +b.dataset.v; EX.h.push({ v, a: EX.autre }); if (EX.autre) maj(e => e.etats[e.roy].anach.push(Math.abs(v))); if (EX.h.reduce((a, x) => a + x.v, 0) === (EX.cible || (cibleS() || {}).l) && !EX.cible) { cibleS().connu = true; sauver(); } EX.autre = false; rendre(); alerteAnach(); },
+  carteEx: b => { const v = +b.dataset.v; EX.h.push({ v, a: EX.autre }); if (EX.autre) maj(e => e.etats[e.roy].anach.push(Math.abs(v))); if (EX.h.reduce((a, x) => a + x.v, 0) === (EX.cible || Math.min(21, (cibleS() || {}).l + (EX.plus || 0))) && !EX.cible) { cibleS().connu = true; sauver(); } EX.autre = false; rendre(); alerteAnach(); },
   reprendreEx: () => { const x = EX.h.pop(); if (x.a) maj(e => e.etats[e.roy].anach.pop()); rendre(); }, viderEx: () => { EX.h = []; EX.fait = false; rendre(); },
   anach: b => { maj(e => e.etats[e.roy].anach.push(+b.dataset.v)); alerteAnach(); }, anachMoins: () => maj(e => e.etats[e.roy].anach.pop()),
   cpt: b => maj(e => { const c = e.etats[e.roy].cpt, i = +b.dataset.i; c[b.dataset.k] = c[b.dataset.k] === i ? i - 1 : i; }),
