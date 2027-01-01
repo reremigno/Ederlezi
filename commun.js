@@ -9,9 +9,11 @@ const teinter = r => { const a = ACCENTS[r] || ACCENTS.vide; document.documentEl
 
 /* Illustrations facultatives des chimères : img/chimeres/eresi-la-necropole.webp. Absentes, le dessin au trait reste. */
 const ILLU = {};
+const essayerI = u => { if (ILLU[u] === undefined) { ILLU[u] = 2; const im = new Image(); im.onload = () => { ILLU[u] = { src: u }; illustrer(); }; im.onerror = () => { ILLU[u] = 0; }; im.src = u; } return ILLU[u] && ILLU[u].src; };
 function illustrer() {
-  $$('.art[data-i]').forEach(a => { const u = a.dataset.i; if (ILLU[u] === 0) return; if (ILLU[u] === 1) { if (!a.classList.contains('illu')) { a.classList.add('illu'); a.innerHTML = `<img src="${u}" alt="">`; } return; }
-    if (ILLU[u]) return; ILLU[u] = 2; const im = new Image(); im.onload = () => { ILLU[u] = 1; illustrer(); }; im.onerror = () => { ILLU[u] = 0; }; im.src = u; });
+  $$('.art[data-i]').forEach(a => { const src = essayerI(a.dataset.i), c = a.closest('.chim'); if (!src) return; if (a.dataset.v !== src) { a.dataset.v = src; a.innerHTML = `<img src="${src}" alt="">`; c.classList.add('illu'); }
+    const r = essayerI(`img/theatre/rideau-${a.dataset.i.match(/chimeres\/([a-z]+)-/)[1]}.webp`); if (r && !$('.rideau', c)) a.insertAdjacentHTML('afterend', `<img class="rideau" src="${r}" alt="">`); });
+  const t = $('.titre'); if (t) { const src = essayerI('img/theatre/ecran-titre.webp'); if (src && !$('.toileF', t)) { t.insertAdjacentHTML('afterbegin', `<img class="toileF" src="${src}" alt="">`); t.classList.add('illu'); } }
 }
 const imgL = n => `<img class="grav" src="${LAMES[n].img}" alt="" draggable="false">`;
 

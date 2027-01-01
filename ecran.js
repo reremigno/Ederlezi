@@ -25,6 +25,7 @@ function montrer(m) {
   const poser = () => { s.innerHTML = h; $$('.une', s).forEach(x => x.classList.add('entre')); illustrer(); s.classList.remove('change'); if (m.t && m.t.c) vues = new Set(['pilier', ...m.t.c.map(c => c.id)]); };
   if (bascule) { s.classList.add('change'); setTimeout(poser, 700); } else poser();
 }
+montrer = (f => m => { f(m); illustrer(); })(montrer);
 const recu = e => { const d = e.data; if (d && d.ederlezi === 'ecran') montrer(d.m); };
 addEventListener('message', e => { if (e.source === opener) recu(e); }); if (CANAL) CANAL.onmessage = recu;
 const pret = () => { const d = { ederlezi: 'pret' }; if (opener) try { opener.postMessage(d, '*'); } catch (e) {} if (CANAL) CANAL.postMessage(d); };

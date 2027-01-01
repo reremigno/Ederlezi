@@ -39,7 +39,7 @@ main{padding:18px 16px 90px;max-width:1500px;margin:0 auto}
 .face.dos{transform:rotateY(180deg);visibility:hidden}.face{transition:visibility 0s .3s}.tournee>.plat>.avant{visibility:hidden}.tournee>.plat>.dos{visibility:visible}
 .cadre{position:relative;height:100%;border:max(1px,.55cqw) solid currentColor;outline:max(.5px,.25cqw) solid currentColor;outline-offset:-1.9cqw;text-align:center;display:flex;flex-direction:column;align-items:center;padding:4.5cqw 5cqw}
 .cadre svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;width:100%;height:100%;display:block}.cadre .v{opacity:.5}.cadre .n{fill:currentColor}
-.hautC{font:6.2cqw/1.1 FellSC,serif;letter-spacing:.06em}.art{flex:1;min-height:0;width:78%;padding:2cqw 0}.art.illu{width:calc(100% + 4cqw);padding:1.5cqw 0}.art img{width:100%;height:100%;object-fit:cover;display:block}
+.hautC{font:6.2cqw/1.1 FellSC,serif;letter-spacing:.06em}.art{flex:1;min-height:0;width:78%;padding:2cqw 0}.art img{width:100%;height:100%;object-fit:cover;display:block}
 .nomC{font:9.6cqw/1 FellSC,serif;margin:1.5cqw 0 2.5cqw}.txtC{color:var(--encre);font-size:6.1cqw;line-height:1.2;width:100%;border-top:.4cqw solid var(--e);padding-top:2.6cqw;min-height:33cqw}.txtC p{margin:0 0 1.3cqw;text-wrap:pretty}
 .perso .portrait{position:relative;width:76cqw;height:103cqw;flex:none;border:.5cqw solid var(--e);border-radius:37cqw 37cqw 1cqw 1cqw;margin:1.5cqw 0 2cqw;padding:0}.perso .portrait>img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}.perso .portrait>.grav{object-position:50% 12%}
 .medaillon{position:absolute;right:-3cqw;bottom:-3cqw;width:21cqw;height:21cqw;border-radius:50%;background:var(--carton);border:.5cqw solid var(--e);overflow:hidden}.medaillon .grav{width:100%;height:190%;object-fit:cover;object-position:50% 0;margin-top:-14%}
@@ -123,3 +123,9 @@ main>.courrier{display:flex;gap:12px;align-items:center;justify-content:space-be
 .lien{background:none;border:0;padding:0;text-decoration:underline;color:var(--ac)}
 #yt{position:fixed;left:12px;bottom:12px;z-index:54;width:256px;height:200px;background:#000;border:1px solid var(--ac)}#yt iframe{width:100%;height:100%;border:0;display:block}
 @media (max-width:999px){#yt{bottom:70px}#regie{inset:auto 8px 66px 8px;width:auto;max-height:calc(100dvh - 140px)}}
+
+/* une chimère illustrée : la scène, le rideau du Royaume, puis le cartouche */
+.face:has(>.chim.illu){padding:0}.chim.illu{border:0;outline:0;padding:0;display:block;color:var(--e)}.chim.illu .hautC{display:none}.chim.illu .art{position:absolute;inset:0 0 auto 0;width:100%;height:150cqw;padding:0}.chim.illu .art img{width:100%;height:100%;object-fit:cover}.chim.illu .rideau{position:absolute;inset:0 0 auto 0;width:100%;height:150cqw}
+.chim.illu .nomC{position:absolute;left:0;right:0;bottom:41cqw;margin:0;padding:4cqw 5cqw 2.4cqw;background:var(--carton);border-top:.8cqw solid var(--e)}.chim.illu .txtC{position:absolute;left:0;right:0;bottom:0;height:41.5cqw;min-height:0;background:var(--carton);border:0;padding:1cqw 6cqw}
+@container (max-width:130px){.chim.illu .nomC{bottom:0;min-height:36cqw;padding:3cqw 2cqw}.chim.illu .art,.chim.illu .rideau{height:142cqw;width:100%;padding:0}}
+.pose.pile .chim.illu img{filter:brightness(.5)}.pose.pile .chim.illu .nomC{background:color-mix(in srgb,var(--ac) 20%,var(--fond))}

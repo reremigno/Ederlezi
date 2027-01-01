@@ -37,11 +37,14 @@ Les vingt-deux Lames et leur dos sont ceux du tarot de Jean-Pierre Payen, gravé
 
 Le dossier `livrets` contient les PDF proposés dans le volet Livret. Pour en mettre un à jour, le remplacer sous le même nom.
 
-## Ajouter des illustrations aux chimères
+## L’atelier des images
 
-Déposer les images au format webp, sans rien changer au code. Le dessin au trait reste là où il en manque.
+`atelier.html` réunit les consignes d’illustration à copier dans ChatGPT, et permet d’essayer chaque image sur sa carte. Les fichiers récupérés se déposent ainsi, sans toucher au code :
 
-- `img/chimeres/eresi-la-necropole.webp` : le Royaume (`eresi`, `elesi`, `resy`, `ederlezi`), un tiret, puis le nom sans accent. Le pilier s’appelle `eresi-pilier.webp`.
+- une chimère dans `img/chimeres`, par exemple `eresi-la-necropole.webp` ou `eresi-pilier.webp` ;
+- un décor dans `img/theatre`, par exemple `rideau-eresi.webp` ou `ecran-titre.webp`.
+
+Tant qu’une image manque, le dessin au trait reste. Les consignes se modifient dans `data/consignes.js`.
 
 ## Modifier les textes
 
