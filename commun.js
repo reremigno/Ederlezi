@@ -7,7 +7,7 @@ const COULEURS = { Pilier: '#7a1f1f', Personnage: '#2f3e52', Lieu: '#3f5137', '√
 const ACCENTS = { eresi: ['#1d2233', '#aab4d0'], elesi: ['#0f2b37', '#8cc4d8'], resy: ['#2e220f', '#e2b45f'], ederlezi: ['#1a2618', '#a8c48e'], reve: ['#241a33', '#d9a0c0'], vide: ['#17161f', '#b9b3cf'] };
 /* Sur papier, chaque Royaume a son encre. */
 const ENCRES = { eresi: '#4d3566', elesi: '#17566a', resy: '#85500d', ederlezi: '#3c5a22', reve: '#7d2b57', vide: '#8e2a1e' };
-const teinter = r => { const a = document.body && document.body.classList.contains('papier') ? ['#e5d5b2', ENCRES[r] || ENCRES.vide] : ACCENTS[r] || ACCENTS.vide; document.documentElement.style.setProperty('--fond', a[0]); document.documentElement.style.setProperty('--ac', a[1]); const m = $('meta[name=theme-color]'); if (m) m.content = a[0]; };
+const teinter = r => { const a = document.body && document.body.classList.contains('papier') ? document.body.classList.contains('bougie') ? ['#24170d', r && ACCENTS[r] ? ACCENTS[r][1] : '#e0a870'] : ['#e5d5b2', ENCRES[r] || ENCRES.vide] : ACCENTS[r] || ACCENTS.vide; document.documentElement.style.setProperty('--fond', a[0]); document.documentElement.style.setProperty('--ac', a[1]); const m = $('meta[name=theme-color]'); if (m) m.content = a[0]; };
 
 /* Illustrations facultatives des chim√®res : img/chimeres/eresi-la-necropole.webp. Absentes, le dessin au trait reste. */
 const ILLU = {};
