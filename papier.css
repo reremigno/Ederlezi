@@ -1,0 +1,62 @@
+/* La console du conteur, comme un livre imprimé vers 1700 : encre noire et rouge sur papier vergé, traits de plume à la place des cadres. */
+.papier{--carton:#faf3df;--encre:#2b1e16;--clair:#2b1e16;--doux:#705a42;--rouge:#8e2a1e;--filet:#a78d5f;--voile:transparent;--nuit:#e4d4ae;color-scheme:light;background:#e5d5b2 url(img/papier/papier.webp);background-size:640px;transition:none}
+.papier::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 55%,rgba(96,62,24,.17) 88%,rgba(70,42,14,.38))}
+.papier ::selection{background:#8e2a1e;color:#faf3df}.papier :focus-visible{outline:2px dashed var(--rouge);outline-offset:3px}
+
+/* l’entête : un titre courant, souligné d’un trait fort */
+.papier .tete{background:#e5d5b2 url(img/papier/papier.webp);background-size:640px;border:0;padding:12px 22px 14px}.papier .tete::after{content:'';position:absolute;left:10px;right:10px;bottom:0;height:8px;background:url(img/papier/trait-fort.svg) 0/100% 100%}
+.papier .tete h1{font-size:30px}.papier .tete h1::before{content:'';display:inline-block;width:30px;height:38px;margin:-10px 8px -7px 0;background:url(img/papier/encrier.webp) center/contain no-repeat;vertical-align:baseline}
+.papier .tete .ou{font-size:20px}.papier .tete .dir[data-e=oui]{color:#3d6128}.papier .tete .dir[data-e=non]{color:#9a4a12}
+.papier nav button{color:#5b4733;border:0;font-size:20px;padding:10px 11px 13px;background:none}.papier nav button:hover{color:var(--rouge)}.papier nav button[aria-selected=true]{color:var(--rouge);background:url(img/papier/trait-rouge.svg) 50% calc(100% - 3px)/calc(100% - 12px) 7px no-repeat}
+.papier h2{font-size:29px;color:var(--ac)}.papier h3{font-size:22px}
+
+/* les boutons : un mot souligné à la plume ; un pavé d’encre pour ce qui est choisi, rouge pour ce qui compte */
+.papier .b{border:0;border-radius:0;background:url(img/papier/trait.svg) 50% calc(100% - 4px)/calc(100% - 14px) 6px no-repeat;padding:8px 10px 11px;color:var(--clair)}.papier .b:hover{color:var(--rouge);background-image:url(img/papier/trait-rouge.svg)}
+.papier .b.plein,.papier .b.sel{padding:9px 18px 10px;color:#faf0d8;background:url(img/papier/encre-rouge.svg) 0/100% 100% no-repeat}.papier .b.sel{background-image:url(img/papier/encre.svg)}.papier .b.plein:hover{filter:brightness(1.12)}.papier .b.sel b,.papier .b.plein b{color:inherit}.papier .b.ko{color:#9c2415}.papier .b:disabled{opacity:.38}
+.papier .b.rond{font-size:26px;padding:0 0 4px;background:none}.papier .b.rond:hover{background:none}
+.papier .touches .b,.papier .pas{background:rgba(250,243,223,.55);border:9px solid transparent;border-image:url(img/papier/case.svg) 20 stretch;padding:0}.papier .touches .b{min-height:44px;font-size:20px}.papier .touches .b:hover{background:#faf3df}.papier .pas button{width:34px;height:30px}.papier .pas output{line-height:30px}
+.papier .touches .b.sel{background:#2b1e16;color:#faf0d8}
+.papier .pts button{border:2px solid var(--clair)}.papier .pts button.on{background:var(--rouge);border-color:var(--rouge)}
+
+/* on écrit sur une ligne, pas dans une boîte */
+.papier input:not([type=file],[type=checkbox],[type=range]),.papier select{border:0;border-radius:0;background:url(img/papier/trait-fin.svg) 0 calc(100% - 3px)/100% 5px no-repeat;padding:6px 4px 9px;font-size:21px}.papier textarea{border:0;border-radius:0;background:repeating-linear-gradient(transparent 0 30px,rgba(124,100,68,.5) 30px 31px) local;line-height:31px;padding:2px 4px;font-size:20px;min-height:95px}.papier input::placeholder,.papier textarea::placeholder{color:#8d7756;font-style:italic}.papier select option{background:#f3e8cd;color:#2b1e16}.papier label.ch>span{font-style:italic}
+
+/* les filets */
+.papier details,.papier .passe,.papier .ambi,.papier .pdf li,.papier .tirage{border:0;background:url(img/papier/trait-fin.svg) 0 0/100% 5px no-repeat}.papier details:last-of-type{border:0}.papier td,.papier th{border-bottom-color:rgba(124,100,68,.45)}.papier summary{list-style:none;display:flex;gap:10px;align-items:baseline;padding:13px 0 11px}.papier summary::-webkit-details-marker{display:none}.papier summary::before{content:'';flex:none;width:15px;height:15px;background:url(img/papier/feuille.svg) center/contain no-repeat;transition:transform .25s;transform:translateY(1px)}.papier details[open]>summary::before{transform:translateY(1px) rotate(90deg)}.papier summary:hover{color:var(--rouge)}
+.papier .ambi.la{background-color:rgba(142,42,30,.1)}.papier .pdf .b{color:var(--rouge)}
+.papier .moment{border:0;background:url(img/papier/trait-fin.svg) 0 100%/100% 5px no-repeat;padding:2px 0 12px;font-size:19px}
+.papier .frise button{border:0;padding:9px 0 9px 20px}.papier .frise button.la{background:url(img/papier/feuille.svg) 0 13px/14px no-repeat}.papier .frise button.la b{color:var(--rouge)}.papier .jauge{border:0;height:13px;border-radius:0;background:url(img/papier/trait-fin.svg) 0 100%/100% 5px no-repeat}.papier .jauge i{background:url(img/papier/encre-rouge.svg) 0/100% 100%}
+
+/* les feuillets posés sur la page */
+.papier #fiche,.papier dialog,.papier .souvenir,.papier .fait,.papier .courrier,.papier .consigneG,.papier #yt{border:0;border-radius:0;background:url(img/papier/feuillet.svg) 0/100% 100% no-repeat;color:var(--clair)}
+.papier #fiche,.papier .souvenir,.papier .courrier,.papier .fait{filter:drop-shadow(0 3px 7px rgba(70,42,14,.28))}.papier #fiche{padding:22px 24px}.papier .souvenir{padding:22px 24px}.papier .courrier,.papier .fait{padding:16px 22px}.papier .consigneG{padding:20px 24px}
+.papier dialog{padding:26px 28px;box-shadow:none;filter:drop-shadow(0 14px 30px rgba(50,28,8,.5))}.papier dialog::backdrop{background:rgba(60,38,16,.55)}.papier #yt{padding:6px 10px 12px;width:292px;filter:drop-shadow(0 10px 22px rgba(50,28,8,.5))}
+.papier .souvenir .q{border:0;padding:0}.papier .souvenir .q::before{content:'';display:inline-block;width:16px;height:22px;margin-right:6px;background:url(img/papier/plume.svg) center/contain no-repeat;vertical-align:-3px}
+.papier #avis{background:url(img/papier/encre.svg) 0/100% 100%;color:#faf0d8;padding:13px 24px;border-radius:0}
+
+/* la table */
+.papier .face{box-shadow:0 .5cqw 2.6cqw rgba(70,42,14,.42)}.papier .rosace{stroke:#7c5a34;opacity:.62;stroke-width:.17}
+.papier .pose.pile .carte{color:#8a7350}.papier .pose.pile .face{background:#dcca9f;box-shadow:none}.papier .pose.pile .chim.illu img{filter:sepia(.9) opacity(.38)}.papier .pose.pile .chim.illu .nomC{background:#dcca9f}.papier .pose.pile .grav{filter:sepia(.5) opacity(.55)}.papier .pose.pile .leg{color:#8a7350}
+.papier .pose[aria-pressed=true] .face,.papier .galerie>button[aria-pressed=true] .face,.papier .choixL button[aria-pressed=true] .face{box-shadow:0 0 0 3px var(--rouge),0 5px 16px rgba(70,42,14,.45)}
+.papier .pose.trou::after,.papier .galerie .neuf{border:9px solid transparent;border-image:url(img/papier/case.svg) 20 stretch;border-radius:0}.papier .galerie .neuf{color:var(--rouge)}
+.papier .marque i{background:#2b1e16;color:#faf0d8;border-radius:0}.papier .marque i.c{background:var(--rouge)}.papier .marque i.f{background:#e3ab2c;color:#2b1e16}
+.papier .etoile{filter:saturate(1.35) brightness(.78)}.papier .etoile circle{fill:#f3e8cd}.papier .etoile circle.vif{fill:var(--t);filter:none}.papier .etoile .voile{opacity:.2}.papier .etoile circle.plus{fill:#2b1e16}
+.papier .chemin .fil{stroke:#7c5a34}.papier .ile .roc{background:#a98f66}
+.papier .paliers{gap:2px}.papier .paliers .b{padding:9px 14px 14px}.papier .paliers .b.sel .petit{color:#e9d9b4}
+
+/* le cul-de-lampe qui ferme chaque volet */
+.papier #vue:not(:has(.seuil))::after{content:'';display:block;clear:both;height:104px;margin:44px auto 0;max-width:420px;background:url(img/papier/encrier.webp) 50% 0/auto 100% no-repeat,url(img/papier/trait.svg) 0 82%/34% 7px no-repeat,url(img/papier/trait.svg) 100% 82%/34% 7px no-repeat}
+.papier .seuil img{border-radius:0;box-shadow:0 0 0 7px #f3e8cd,0 0 0 8px #a78d5f,0 14px 34px rgba(70,42,14,.45)}.papier .seuil h1{font-size:64px;color:var(--rouge)}
+.papier .qr{background:#fffdf5}.papier .poignee h2{color:var(--rouge)}
+
+@media(min-width:1000px){.papier .tete{flex-wrap:nowrap}.papier #fiche{top:84px;max-height:calc(100dvh - 100px)}.papier main{padding:24px 30px 50px}}
+@media(max-width:999px){
+ .papier .tete{padding:8px 14px 12px}.papier .tete h1{font-size:25px}.papier .tete .ou{font-size:17px}
+ .papier nav{background:#dfcda4 url(img/papier/papier.webp);background-size:640px;border:0}.papier nav::before{content:'';position:absolute;left:0;right:0;top:-4px;height:8px;background:url(img/papier/trait-fort.svg) 0/100% 100%}.papier nav button{padding:17px 2px 17px;font-size:17px;border:0}
+ .papier #fiche{background:#eadcb9 url(img/papier/papier.webp);background-size:640px;filter:none;padding:14px 18px 96px}.papier #fiche .fermer{background:url(img/papier/encre.svg) 0/100% 100%;color:#faf0d8;padding:9px 16px}
+}
+@media(max-width:760px){.papier .seuil h1{font-size:48px}.papier .seuil img{max-height:54dvh;max-width:calc(100% - 20px);margin-top:10px}}
+/* le bord déchiré reste entier quand le contenu défile */
+.papier #fiche,.papier dialog{border:14px solid transparent;background-origin:border-box;background-clip:border-box}.papier #fiche{padding:8px 12px}.papier dialog{padding:12px 14px}
+.papier .touches.fig .b{font-size:16.5px;white-space:nowrap;letter-spacing:-.01em}.papier .touches .b{border-width:7px}
+@media(max-width:999px){.papier .tete{gap:0 16px;justify-content:space-between}.papier .tete h1{margin-right:auto}.papier .tete .ou{order:5;flex:1 0 100%;text-align:center;margin-top:-4px}.papier .tete .ou:empty{display:none}.papier #fiche{border:0;padding:14px 18px 96px}}

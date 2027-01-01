@@ -5,7 +5,9 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const fr = h => String(h).replace(/(<[^>]*>)|([^<]+)/g, (m, b, t) => b ? b : t.replace(/'/g, '’').replace(/« ?/g, '«\u00a0').replace(/ ?»/g, '\u00a0»').replace(/ :/g, '\u00a0:').replace(/ ([;!?])/g, '\u202f$1').replace(/(\d) (ans|h|min|%)(?![a-zà-ÿ])/g, '$1\u00a0$2'));
 const COULEURS = { Pilier: '#7a1f1f', Personnage: '#2f3e52', Lieu: '#3f5137', 'Événement': '#7a4a14', Dragon: '#4f3f63', Lame: '#6b5a7a' };
 const ACCENTS = { eresi: ['#1d2233', '#aab4d0'], elesi: ['#0f2b37', '#8cc4d8'], resy: ['#2e220f', '#e2b45f'], ederlezi: ['#1a2618', '#a8c48e'], reve: ['#241a33', '#d9a0c0'], vide: ['#17161f', '#b9b3cf'] };
-const teinter = r => { const a = ACCENTS[r] || ACCENTS.vide; document.documentElement.style.setProperty('--fond', a[0]); document.documentElement.style.setProperty('--ac', a[1]); const m = $('meta[name=theme-color]'); if (m) m.content = a[0]; };
+/* Sur papier, chaque Royaume a son encre. */
+const ENCRES = { eresi: '#4d3566', elesi: '#17566a', resy: '#85500d', ederlezi: '#3c5a22', reve: '#7d2b57', vide: '#8e2a1e' };
+const teinter = r => { const a = document.body && document.body.classList.contains('papier') ? ['#e5d5b2', ENCRES[r] || ENCRES.vide] : ACCENTS[r] || ACCENTS.vide; document.documentElement.style.setProperty('--fond', a[0]); document.documentElement.style.setProperty('--ac', a[1]); const m = $('meta[name=theme-color]'); if (m) m.content = a[0]; };
 
 /* Illustrations facultatives des chimères : img/chimeres/eresi-la-necropole.webp. Absentes, le dessin au trait reste. */
 const ILLU = {};

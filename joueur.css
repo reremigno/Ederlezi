@@ -14,3 +14,8 @@
 .pose.arrive{animation:pose .9s ease both}@keyframes pose{from{opacity:0;transform:translate(-50%,-90%) rotate(var(--r)) scale(1.3)}}
 
 #secret .quies{max-width:560px;text-align:left}#secret .quies h2{margin:26px 0 4px}#secret .quies h3{font-size:18px;margin:12px 0 6px}.puces{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}.puces .b{padding:6px 12px;min-height:40px;font-size:17px;text-align:left}#secret .quies .rang{justify-content:flex-start;flex-wrap:nowrap}#secret .quies .rang input{flex:1;min-width:0}#secret .quies #dire{display:block;margin:10px auto 30px}
+/* la même main que la console, à l’encre claire sur la nuit */
+.joueur .b{border:9px solid transparent;border-image:url(img/papier/case-claire.svg) 20 stretch;border-radius:0;padding:1px 8px;min-height:42px}.joueur .b.plein,.joueur .b.sel{border:0;background:url(img/papier/encre-claire.svg) 0/100% 100% no-repeat;color:#2b1e16;padding:10px 17px}
+.joueur input,.joueur textarea{border:0;border-radius:0;background:url(img/papier/trait-clair.svg) 0 100%/100% 7px no-repeat;padding:8px 4px 11px}
+.joueur nav{border:0}.joueur nav::before{content:'';position:absolute;left:0;right:0;top:-4px;height:8px;background:url(img/papier/trait-clair.svg) 0/100% 100%}.joueur nav button{border:0}.joueur nav button[aria-selected=true]{background:url(img/papier/trait-clair.svg) 50% calc(100% - 9px)/60% 7px no-repeat}
+.joueur .sait p,.joueur .mem{border:0;background:url(img/papier/trait-clair.svg) 0 0/100% 6px no-repeat}
