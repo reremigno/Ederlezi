@@ -1,0 +1,40 @@
+# Ederlezi, console du conteur
+
+Un hommage à *Chimères*. Jeu de rôle au tarot d’Aurélien Cador.
+
+> Ce dépôt contient tous les secrets de la campagne. Joueurs, passez votre chemin.
+
+La console fonctionne sans IA, sans compte et sans serveur. `index.html` est la page du conteur, `joueur.html` celle des téléphones, qui ne charge aucun fichier de scénario.
+
+## Mettre en ligne
+
+1. Déposer le contenu du dossier à la racine d’un dépôt GitHub.
+2. *Settings › Pages*, branche `main`, dossier `/ (root)`.
+3. Ouvrir l’adresse obtenue, puis le volet Table, « Ouvrir le direct ».
+4. Chaque joueur scanne une fois le code de son Dragon.
+
+## Les volets
+
+- **Fleur** : les chimères posées selon le schéma. Toucher une carte l’agrandit, la toucher encore la retourne.
+- **Souvenirs** : les Dragons, leur Lame, le tirage des vies et l’histoire de France, décennie par décennie.
+- **Rêve** : le fil des heures, les anachronismes, les adversaires, le scénario.
+- **Îles** : la traversée du Royaume du Rêve.
+- **Livret** : les règles et l’index des Lames.
+- **Table** : les téléphones, la sauvegarde.
+
+## Ajouter des illustrations
+
+Déposer les images au format webp, sans rien changer au code. Le dessin au trait reste là où il en manque.
+
+- `img/lames/00.webp` à `img/lames/21.webp`
+- `img/chimeres/eresi-la-necropole.webp` : le Royaume (`eresi`, `elesi`, `resy`, `ederlezi`), un tiret, puis le nom sans accent. Le pilier s’appelle `eresi-pilier.webp`.
+
+## Modifier les textes
+
+`data/histoire.js` réunit les événements, les images et les questions des souvenirs. `data/donnees.js` est extrait des livrets.
+
+## Le direct
+
+Les messages partent chiffrés (AES 256) par trois relais publics gratuits (Eclipse, HiveMQ, EMQX), sans garantie de service. La clé n’est que dans les codes et dans le fichier de sauvegarde : ne pas diffuser ce fichier. La page du conteur doit rester ouverte.
+
+Polices IM Fell (licence OFL). Générateur de QR codes de davidshimjs (licence MIT).
