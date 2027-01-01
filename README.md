@@ -6,6 +6,13 @@ Un hommage à *Chimères*. Jeu de rôle au tarot d’Aurélien Cador.
 
 La console fonctionne sans IA, sans compte et sans serveur. `index.html` est la page du conteur, `joueur.html` celle des téléphones, qui ne charge aucun fichier de scénario.
 
+## L’écran et la musique
+
+Le bouton **Régie**, en haut, ouvre l’écran des joueurs (à glisser sur le vidéoprojecteur, double-clic pour le plein écran) et commande la musique.
+
+- **Ambiances** : 37 pistes de [Tabletop Audio](https://tabletopaudio.com/), licence [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr), réencodées sans autre modification. Usage non commercial seulement. Leur place dans le fil des rêves se règle dans `data/musique.js`.
+- **Générique** : *Ederlezi* est joué par YouTube, ou depuis le fichier que le conteur charge dans son navigateur. L’enregistrement n’est pas dans ce dépôt, et ne doit pas y être ajouté.
+
 ## Mettre en ligne
 
 1. Déposer le contenu du dossier à la racine d’un dépôt GitHub.
