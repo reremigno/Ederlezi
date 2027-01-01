@@ -7,21 +7,21 @@ const COULEURS = { Pilier: '#7a1f1f', Personnage: '#2f3e52', Lieu: '#3f5137', '�
 const ACCENTS = { eresi: ['#1d2233', '#aab4d0'], elesi: ['#0f2b37', '#8cc4d8'], resy: ['#2e220f', '#e2b45f'], ederlezi: ['#1a2618', '#a8c48e'], reve: ['#241a33', '#d9a0c0'], vide: ['#17161f', '#b9b3cf'] };
 const teinter = r => { const a = ACCENTS[r] || ACCENTS.vide; document.documentElement.style.setProperty('--fond', a[0]); document.documentElement.style.setProperty('--ac', a[1]); const m = $('meta[name=theme-color]'); if (m) m.content = a[0]; };
 
-/* Illustrations facultatives : img/lames/00.webp, img/chimeres/eresi-la-necropole.webp. Absentes, le dessin au trait reste. */
+/* Illustrations facultatives des chimères : img/chimeres/eresi-la-necropole.webp. Absentes, le dessin au trait reste. */
 const ILLU = {};
 function illustrer() {
   $$('.art[data-i]').forEach(a => { const u = a.dataset.i; if (ILLU[u] === 0) return; if (ILLU[u] === 1) { if (!a.classList.contains('illu')) { a.classList.add('illu'); a.innerHTML = `<img src="${u}" alt="">`; } return; }
     if (ILLU[u]) return; ILLU[u] = 2; const im = new Image(); im.onload = () => { ILLU[u] = 1; illustrer(); }; im.onerror = () => { ILLU[u] = 0; }; im.src = u; });
 }
-const svgL = n => `<svg viewBox="-2 0 104 118" aria-hidden="true">${LAMES[n].dessin}</svg>`;
-const artL = n => `<div class="art" data-i="img/lames/${String(n).padStart(2, '0')}.webp">${svgL(n)}</div>`;
+const imgL = n => `<img class="grav" src="${LAMES[n].img}" alt="" draggable="false">`;
 
 /* Une face de Lame. env : à l’envers. */
-const faceLame = (n, env, plus = '') => `<div class="cadre lame ${env ? 'env' : ''}"><div class="sens"><div class="hautC">${LAMES[n].rom}</div>${artL(n)}<div class="nomC">${esc(LAMES[n].nom)}</div></div>${plus}</div>`;
+/* L’arcane XIII n’a pas de nom sur la carte, et la légende n’en donne pas. */
+const faceLame = (n, env) => `<div class="lame ${env ? 'env' : ''}">${imgL(n)}<div class="leg">${LAMES[n].rom}${n === 13 ? '' : ' ' + esc(LAMES[n].nom)}</div></div>`;
 const faceChimere = (c, roy) => `<div class="cadre chim"><div class="hautC">${esc(c.type)}</div><div class="art" ${roy ? `data-i="img/chimeres/${roy}-${c.id}.webp"` : ''}><svg viewBox="-4 -4 108 108" aria-hidden="true">${c.ic}</svg></div><div class="nomC">${esc(c.nom)}</div><div class="txtC">${c.txt.map(x => `<p>${esc(x)}</p>`).join('')}</div></div>`;
 /* La Lame personnelle d’un Dragon : son visage, son nom, son métier, son âge, et l’arcane choisi. */
-const faceDragon = d => `<div class="cadre perso"><div class="hautC">${d.lame != null ? LAMES[d.lame].rom : '&nbsp;'}</div><div class="portrait">${d.photo ? `<img src="${d.photo}" alt="">` : d.lame != null ? svgL(d.lame) : ''}${d.photo && d.lame != null ? `<span class="medaillon">${svgL(d.lame)}</span>` : ''}</div><div class="nomC">${esc(d.nom || 'Sans nom')}</div><div class="txtC"><p>${esc([d.metier, d.age ? d.age + ' ans' : ''].filter(Boolean).join(', '))}</p></div><div class="piedC">${d.lame != null ? esc(LAMES[d.lame].nom) : ''}</div></div>`;
-const faceDos = () => `<div class="cadre dosC"><svg viewBox="0 0 100 171" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g>${[0, 1, 2, 3, 4, 5].map(i => `<path transform="translate(50 85.5) rotate(${i * 60})" d="M0 0C-16-14-16-38 0-52 16-38 16-14 0 0z"/>`).join('')}<circle cx="50" cy="85.5" r="52"/><circle cx="50" cy="85.5" r="7"/>${[[0, 0], [100, 0], [0, 171], [100, 171]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="30"/><circle cx="${p[0]}" cy="${p[1]}" r="22"/>`).join('')}</g></svg></div>`;
+const faceDragon = d => `<div class="cadre perso"><div class="hautC">${d.lame != null ? LAMES[d.lame].rom : '&nbsp;'}</div><div class="portrait">${d.photo ? `<img src="${d.photo}" alt="">` : d.lame != null ? imgL(d.lame) : ''}${d.photo && d.lame != null ? `<span class="medaillon">${imgL(d.lame)}</span>` : ''}</div><div class="nomC">${esc(d.nom || 'Sans nom')}</div><div class="txtC"><p>${esc([d.metier, d.age ? d.age + ' ans' : ''].filter(Boolean).join(', '))}</p></div><div class="piedC">${d.lame != null ? esc(LAMES[d.lame].nom) : ''}</div></div>`;
+const faceDos = () => '<div class="dosC"></div>';
 const carte = (avant, dos, o = {}) => `<div class="carte ${o.cl || ''} ${o.dos ? 'tournee' : ''}" style="--e:${o.e || COULEURS.Lame}" ${o.attr || ''}><div class="plat"><div class="face avant">${avant}</div><div class="face dos">${dos || faceDos()}</div></div></div>`;
 
 /* Le chemin du Royaume du Rêve, de 21 à 0, en pourcentage du plateau. */

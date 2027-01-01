@@ -22,11 +22,18 @@ La console fonctionne sans IA, sans compte et sans serveur. `index.html` est la 
 - **Livret** : les règles et l’index des Lames.
 - **Table** : les téléphones, la sauvegarde.
 
-## Ajouter des illustrations
+## Les Lames
+
+Les vingt-deux Lames et leur dos sont ceux du tarot de Jean-Pierre Payen, gravé à Avignon en 1713. Exemplaire de la Yale University Library (Beinecke, Cary Collection of Playing Cards, FRA166). Les œuvres sont dans le domaine public, et Yale laisse l’usage de ses photographies libre.
+
+## Les livrets
+
+Le dossier `livrets` contient les PDF proposés dans le volet Livret. Pour en mettre un à jour, le remplacer sous le même nom.
+
+## Ajouter des illustrations aux chimères
 
 Déposer les images au format webp, sans rien changer au code. Le dessin au trait reste là où il en manque.
 
-- `img/lames/00.webp` à `img/lames/21.webp`
 - `img/chimeres/eresi-la-necropole.webp` : le Royaume (`eresi`, `elesi`, `resy`, `ederlezi`), un tiret, puis le nom sans accent. Le pilier s’appelle `eresi-pilier.webp`.
 
 ## Modifier les textes
