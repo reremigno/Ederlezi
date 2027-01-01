@@ -37,14 +37,14 @@ Les vingt-deux Lames et leur dos sont ceux du tarot de Jean-Pierre Payen, gravé
 
 Le dossier `livrets` contient les PDF proposés dans le volet Livret. Pour en mettre un à jour, le remplacer sous le même nom.
 
-## L’atelier des images
+## Les images
 
-`atelier.html` réunit les consignes d’illustration à copier dans ChatGPT, et permet d’essayer chaque image sur sa carte. Les fichiers récupérés se déposent ainsi, sans toucher au code :
+La consigne générale d’illustration se trouve dans le volet Livret (texte dans `data/consigne.js`). Les images se déposent ainsi, sans toucher au code :
 
 - une chimère dans `img/chimeres`, par exemple `eresi-la-necropole.webp` ou `eresi-pilier.webp` ;
 - un décor dans `img/theatre`, par exemple `rideau-eresi.webp` ou `ecran-titre.webp`.
 
-Tant qu’une image manque, le dessin au trait reste. Les consignes se modifient dans `data/consignes.js`.
+Tant qu’une image manque, le dessin au trait reste.
 
 ## Modifier les textes
 

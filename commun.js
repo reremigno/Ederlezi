@@ -42,3 +42,14 @@ const rosace = `<svg class="rosace" viewBox="-30 -35.2 60 70" aria-hidden="true"
 function qr(el, txt, t = 260) { el.innerHTML = ''; new QRCode(el, { text: txt, width: t * 2, height: t * 2, colorDark: '#1b1822', colorLight: '#faf5e9', correctLevel: QRCode.CorrectLevel.M }); }
 const lire = (k, d) => { try { const x = localStorage.getItem(k); return x ? JSON.parse(x) : d; } catch (e) { return d; } };
 const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+
+/* L’Essence : trois triangles, qui se superposent en étoile au premier Don. Cercle = caractéristique, cercle plein = réserve. */
+const TEINTES = ['#e07a60', '#4fb0be', '#e0b650'];
+function etoile({ car, ess, mort, eveil, nait }) {
+  const g = { vol: 0, ins: 1, sen: 2 }[mort], lu = car.map((n, i) => g == null || g === i ? n : 0); let trop = ess - lu.reduce((a, b) => a + b, 0);
+  for (; trop < 0 && Math.max(...lu) > 0; trop++) lu[lu.lastIndexOf(Math.max(...lu))]--;
+  const q = (r, a) => [r * Math.cos(a * Math.PI / 180), r * Math.sin(a * Math.PI / 180)].map(x => x.toFixed(1)), pt = i => i < 3 ? q(84, -90 + 120 * i) : i < 6 ? q(42, -30 + 120 * (i - 3)) : q(84 + 15 * Math.floor((i - 3) / 3), -90 + 120 * (i % 3));
+  const tri = car.map((n, j) => `<g class="tri t${j}${g != null && g !== j ? ' voile' : ''}" style="--t:${TEINTES[j]}"><path d="M${[0, 1, 2].map(i => pt(i).join(' ')).join('L')}z"/>${Array.from({ length: n }, (_, i) => `<circle class="${i < lu[j] ? 'vif' : ''}" cx="${pt(i)[0]}" cy="${pt(i)[1]}" r="${i < 6 ? 8 : 5}"/>`).join('')}</g>`).join('');
+  const plus = trop > 0 ? Array.from({ length: trop }, (_, i) => { const p = q(trop > 1 ? 14 : 0, 360 / trop * i - 90); return `<circle class="plus" cx="${p[0]}" cy="${p[1]}" r="4"/>`; }).join('') : '';
+  return `<svg class="etoile ${eveil ? 'une' : 'trois'}${nait ? ' nait' : ''}" viewBox="-112 -108 224 208" role="img" aria-label="${car.join(', ')}. Réserve ${ess}.">${tri}${plus}</svg>`;
+}

@@ -1,8 +1,7 @@
 .joueur main{max-width:760px;padding:18px 16px 90px;text-align:center}
 .joueur nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--nuit);border-top:1px solid var(--filet);justify-content:center;padding-bottom:env(safe-area-inset-bottom)}.joueur nav button{padding:18px 14px;flex:1;max-width:220px}
 .maCarte{width:min(78vw,340px,calc((100dvh - 250px)*.583));margin:6px auto 22px}.maCarte .face{border-radius:12px}
-.muette{display:flex;justify-content:center;gap:22px;margin:0 0 14px}.muette svg{width:74px;height:66px;fill:none;stroke:var(--clair);stroke-width:2;stroke-linejoin:round;transition:opacity .6s}.muette svg circle{fill:var(--ac);stroke:none}.muette svg.voile{opacity:.12}
-.braises{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;min-height:14px;margin:0 auto 22px;max-width:260px}.braises i{width:12px;height:12px;border-radius:50%;background:var(--ac);box-shadow:0 0 10px var(--ac)}.braises i.v{background:none;box-shadow:none;border:1px solid var(--filet)}
+.etoile{max-width:300px;margin:4px auto 20px}
 .sait{text-align:left;max-width:420px;margin:0 auto}.sait p{border-top:1px solid var(--filet);padding:9px 0;margin:0}
 .mem{display:grid;grid-template-columns:78px 1fr;gap:14px;text-align:left;padding:12px 0;border-top:1px solid var(--filet);align-items:start;max-width:520px;margin:0 auto}.mem p{margin:0 0 4px}.mem .an{font:400 24px/1 FellSC,serif;color:var(--ac)}
 #secret{position:fixed;inset:0;z-index:50;background:#07060b;overflow:auto;display:grid;place-content:center;justify-items:center;padding:20px;text-align:center}#secret[hidden]{display:none}

@@ -14,12 +14,12 @@ function dessiner() {
   $('#vue').innerHTML = fr(h) + (zoom ? `<button class="grandeC" data-z aria-label="Refermer">${fr(carte(faceChimere(zoom, t && t.roy), '', { e: COULEURS[zoom.type] }))}</button>` : '');
   secret(d && d.conf); illustrer();
 }
-const triangle = (n, v) => { const p = { 1: [[0, 8]], 2: [[-9, 12], [9, 12]], 3: [[0, -2], [-11, 15], [11, 15]] }[n] || Array.from({ length: n }, (_, i) => { const r = i < 1 ? 0 : i < 3 ? 1 : 2, k = i - [0, 1, 3][r]; return [(k - r / 2) * 13, -6 + r * 11.5]; }); return `<svg viewBox="-37 -36 74 66" class="${v ? 'voile' : ''}"><path d="M0-33L34 27h-68z"/>${n ? p.slice(0, 6).map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="4"/>`).join('') : ''}</svg>`; };
+let eveille;
 function lame(d) {
-  const s = d.car.reduce((a, b) => a + b, 0), m = { vol: 0, ins: 1, sen: 2 }[d.mort];
-  return `<div class="maCarte" data-tour role="button" tabindex="0" aria-label="Retourner ma Lame">${carte(faceDragon({ ...d, photo: M.v && M.v.photo }), d.lame != null ? faceLame(d.lame) : '', { e: COULEURS.Dragon, dos: tourne })}</div>${d.jouee ? '<p class="it doux">Elle s’est tue, pour l’instant.</p>' : ''}
-  <div class="muette" role="img" aria-label="Trois triangles : ${d.car.join(', ')}">${d.car.map((n, i) => triangle(n, m != null && m !== i)).join('')}</div><div class="braises" role="img" aria-label="${d.ess} braises sur ${s}">${Array.from({ length: Math.max(s, d.ess) }, (_, i) => `<i class="${i < d.ess ? '' : 'v'}"></i>`).join('')}</div>
+  const une = d.dons.length > 0, h = `<div class="maCarte" data-tour role="button" tabindex="0" aria-label="Retourner ma Lame">${carte(faceDragon({ ...d, photo: M.v && M.v.photo }), d.lame != null ? faceLame(d.lame) : '', { e: COULEURS.Dragon, dos: tourne })}</div>${d.jouee ? '<p class="it doux">Elle s’est tue, pour l’instant.</p>' : ''}
+  ${etoile({ ...d, eveil: une, nait: une && eveille === false })}
   <div class="sait">${[...d.apt, ...d.tal].map(x => `<p>${esc(x.n)} ${'•'.repeat(x.r)}</p>`).join('')}${d.dons.map(x => `<p><b>${esc(x.n)}</b> ${'•'.repeat(x.r)}<br><span class="doux">${esc(x.t)}</span></p>`).join('')}</div>`;
+  eveille = une; return h;
 }
 function souvenirs(d) {
   if (!d.vies.length) return '<div class="attente"><p class="it">Rien encore. Une odeur, peut-être.</p></div>';
