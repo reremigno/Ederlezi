@@ -13,7 +13,6 @@ const essayerI = u => { if (ILLU[u] === undefined) { ILLU[u] = 2; const im = new
 function illustrer() {
   $$('.art[data-i]').forEach(a => { const src = essayerI(a.dataset.i), c = a.closest('.chim'); if (!src) return; if (a.dataset.v !== src) { a.dataset.v = src; a.innerHTML = `<img src="${src}" alt="">`; c.classList.add('illu'); }
     const r = essayerI(`img/theatre/rideau-${a.dataset.i.match(/chimeres\/([a-z]+)-/)[1]}.webp`); if (r && !$('.rideau', c)) a.insertAdjacentHTML('afterend', `<img class="rideau" src="${r}" alt="">`); });
-  const t = $('.titre'); if (t) { const src = essayerI('img/theatre/ecran-titre.webp'); if (src && !$('.toileF', t)) { t.insertAdjacentHTML('afterbegin', `<img class="toileF" src="${src}" alt="">`); t.classList.add('illu'); } }
 }
 const imgL = n => `<img class="grav" src="${LAMES[n].img}" alt="" draggable="false">`;
 

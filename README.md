@@ -42,7 +42,7 @@ Le dossier `livrets` contient les PDF proposés dans le volet Livret. Pour en me
 La consigne générale d’illustration se trouve dans le volet Livret (texte dans `data/consigne.js`). Les images se déposent ainsi, sans toucher au code :
 
 - une chimère dans `img/chimeres`, par exemple `eresi-la-necropole.webp` ou `eresi-pilier.webp` ;
-- un décor dans `img/theatre`, par exemple `rideau-eresi.webp` ou `ecran-titre.webp`.
+- un décor dans `img/theatre`, par exemple `rideau-eresi.webp` ; l’écran de titre utilise `paysage.webp` et `rideau-scene.webp`, la page d’entrée `affiche.webp`.
 
 Tant qu’une image manque, le dessin au trait reste.
 
