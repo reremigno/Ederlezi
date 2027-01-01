@@ -5,7 +5,7 @@
 
 /* l’entête : un titre courant, souligné d’un trait fort */
 .papier .tete{background:#e5d5b2 url(img/papier/papier.webp);background-size:640px;border:0;padding:12px 22px 14px}.papier .tete::after{content:'';position:absolute;left:10px;right:10px;bottom:0;height:8px;background:var(--i-trait-fort) 0/100% 100%}
-.papier .tete h1{font-size:30px}.papier .tete h1::before{content:'';display:inline-block;width:30px;height:38px;margin:-10px 8px -7px 0;background:url(img/papier/encrier.webp) center/contain no-repeat;vertical-align:baseline}
+.papier .tete h1{font-size:30px}.papier .tete h1::before{content:'';display:inline-block;width:30px;height:48px;margin:-16px 8px -9px 0;background:url(img/papier/encrier.webp?2) center/contain no-repeat;vertical-align:baseline}
 .papier .tete .ou{font-size:20px}.papier .tete .dir[data-e=oui]{color:#3d6128}.papier .tete .dir[data-e=non]{color:#9a4a12}
 .papier nav button{color:#5b4733;border:0;font-size:20px;padding:10px 11px 13px;background:none}.papier nav button:hover{color:var(--rouge)}.papier nav button[aria-selected=true]{color:var(--rouge);background:var(--i-trait-rouge) 50% calc(100% - 3px)/calc(100% - 12px) 7px no-repeat}
 .papier h2{font-size:29px;color:var(--ac)}.papier h3{font-size:22px}
@@ -45,7 +45,7 @@
 .papier .paliers{gap:2px}.papier .paliers .b{padding:9px 14px 14px}.papier .paliers .b.sel .petit{color:#e9d9b4}
 
 /* le cul-de-lampe qui ferme chaque volet */
-.papier #vue:not(:has(.seuil))::after{content:'';display:block;clear:both;height:104px;margin:44px auto 0;max-width:420px;background:url(img/papier/encrier.webp) 50% 0/auto 100% no-repeat,var(--i-trait) 0 82%/34% 7px no-repeat,var(--i-trait) 100% 82%/34% 7px no-repeat}
+.papier #vue:not(:has(.seuil))::after{content:'';display:block;clear:both;height:134px;margin:44px auto 0;max-width:420px;background:url(img/papier/encrier.webp?2) 50% 0/auto 100% no-repeat,var(--i-trait) 0 82%/34% 7px no-repeat,var(--i-trait) 100% 82%/34% 7px no-repeat}
 .papier .seuil img{border-radius:0;box-shadow:0 0 0 7px #f3e8cd,0 0 0 8px #a78d5f,0 14px 34px rgba(70,42,14,.45)}.papier .seuil h1{font-size:64px;color:var(--rouge)}
 .papier .qr{background:#fffdf5}.papier .poignee h2{color:var(--rouge)}
 
@@ -75,3 +75,4 @@
 .papier #regie{border-color:transparent;box-shadow:none;filter:drop-shadow(0 6px 16px rgba(40,24,12,.45))}
 .papier.bougie #regie{filter:drop-shadow(0 6px 18px rgba(0,0,0,.7))}
 .bougie .tete h1::before,.papier.bougie #vue:not(:has(.seuil))::after{filter:drop-shadow(0 0 .7px #e8d6ae) drop-shadow(0 0 .7px #e8d6ae)}
+@media(max-width:999px){.papier .tete h1::before{width:24px;height:38px;margin:-4px 7px -7px 0}}
