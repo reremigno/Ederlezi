@@ -59,7 +59,7 @@ main{padding:18px 16px 90px;max-width:1500px;margin:0 auto}
 .pose{position:absolute;width:11.67%;transform:translate(-50%,-50%) rotate(var(--r));background:none;border:0;padding:0;transition:opacity .5s,transform .3s}
 .pose:hover{z-index:3}.pose[aria-pressed=true]{z-index:4}.pose[aria-pressed=true] .face{box-shadow:0 0 0 3px var(--ac),0 6px 22px rgba(0,0,0,.6)}
 .pose.pile .carte{color:color-mix(in srgb,var(--ac) 75%,#fff)}.pose.pile .face{background:color-mix(in srgb,var(--ac) 20%,var(--fond));box-shadow:none}.pose.trou .carte{visibility:hidden}.pose.trou::after{content:attr(data-nom);position:absolute;inset:0;border:1px dashed var(--filet);border-radius:3px;display:grid;place-items:center;font-size:clamp(9px,1.1vw,13px);line-height:1;color:var(--doux);text-align:center;overflow:hidden;padding:2px}
-.marque{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%) rotate(calc(var(--r)*-1));display:flex;gap:3px;z-index:2}.marque i{font:normal 13px/18px Fell;min-width:18px;padding:0 4px;border-radius:9px;background:var(--ac);color:#15141b;white-space:nowrap}.marque i.c{background:#c9483d;color:#fff}
+.marque{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%) rotate(calc(var(--r)*-1));display:flex;gap:3px;z-index:2}.marque i{font:normal 13px/18px Fell;min-width:18px;padding:0 4px;border-radius:9px;background:var(--ac);color:#15141b;white-space:nowrap}.marque i.f,.lueur{background:#f0cf86;color:#1b1822}.lueur{position:absolute;right:-5px;top:-5px;width:16px;height:16px;border-radius:50%;box-shadow:0 0 12px #f0cf86;z-index:3}.marque i.c{background:#c9483d;color:#fff}
 .legende{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px;color:var(--doux);justify-content:center}
 
 /* fiche d’une chimère */
@@ -131,7 +131,8 @@ main>.courrier{display:flex;gap:12px;align-items:center;justify-content:space-be
 .pose.pile .chim.illu img{filter:brightness(.5)}.pose.pile .chim.illu .nomC{background:color-mix(in srgb,var(--ac) 20%,var(--fond))}
 .etoile{display:block;width:100%;max-width:220px;margin:0 auto 12px;overflow:visible}.etoile .tri{transition:opacity .6s}.etoile path{fill:none;stroke:var(--t);stroke-width:2.4;stroke-linejoin:round}.etoile circle{fill:var(--fond);stroke:var(--t);stroke-width:2.2}.etoile circle.vif{fill:var(--t);filter:drop-shadow(0 0 5px var(--t))}.etoile circle.plus{fill:var(--clair);stroke:none}.etoile .voile{opacity:.12}
 .etoile.une .t1{transform:rotate(40deg)}.etoile.une .t2{transform:rotate(80deg)}
-.etoile.trois .t0{transform:translate(0,-50px) scale(.5)}.etoile.trois .t1{transform:translate(-54px,38px) scale(.5)}.etoile.trois .t2{transform:translate(54px,38px) scale(.5)}.etoile.trois path{stroke-width:4}.etoile.trois circle{stroke-width:3.4}.etoile.trois circle[r='8']{r:12px}.etoile.trois circle[r='5']{r:7px}
+.etoile.trois .t0{transform:translate(0,-50px) scale(.5)}.etoile.trois .t1{transform:translate(-54px,38px) scale(.5)}.etoile.trois .t2{transform:translate(54px,38px) scale(.5)}.etoile.trois path{stroke-width:4}.etoile.trois circle{stroke-width:3.4}.etoile.trois .tri circle{r:13px}
 @keyframes t0{from{transform:translate(0,-50px) scale(.5)}}@keyframes t1{from{transform:translate(-54px,38px) scale(.5) rotate(0deg)}}@keyframes t2{from{transform:translate(54px,38px) scale(.5) rotate(0deg)}}
 @media(prefers-reduced-motion:no-preference){.etoile.nait .t0{animation:t0 2.6s ease-in-out}.etoile.nait .t1{animation:t1 2.6s ease-in-out}.etoile.nait .t2{animation:t2 2.6s ease-in-out}}
 .consigneG{white-space:pre-wrap;font:inherit;max-height:340px;overflow:auto;background:var(--voile);border:1px solid var(--filet);padding:14px;margin:0 0 10px}
+.paliers{display:grid;gap:8px;margin-bottom:12px}.paliers .b{text-align:left}.paliers .b.sel b{color:inherit}

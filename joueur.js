@@ -17,7 +17,7 @@ function dessiner() {
 let eveille;
 function lame(d) {
   const une = d.dons.length > 0, h = `<div class="maCarte" data-tour role="button" tabindex="0" aria-label="Retourner ma Lame">${carte(faceDragon({ ...d, photo: M.v && M.v.photo }), d.lame != null ? faceLame(d.lame) : '', { e: COULEURS.Dragon, dos: tourne })}</div>${d.jouee ? '<p class="it doux">Elle s’est tue, pour l’instant.</p>' : ''}
-  ${etoile({ ...d, eveil: une, nait: une && eveille === false })}
+  ${etoile({ ...d, eveil: une, nait: une && eveille === false })}${d.reste ? `<p class="it doux">${d.reste > 1 ? 'Des lumières attendent d’être confiées.' : 'Une lumière attend d’être confiée.'}</p>` : ''}
   <div class="sait">${[...d.apt, ...d.tal].map(x => `<p>${esc(x.n)} ${'•'.repeat(x.r)}</p>`).join('')}${d.dons.map(x => `<p><b>${esc(x.n)}</b> ${'•'.repeat(x.r)}<br><span class="doux">${esc(x.t)}</span></p>`).join('')}</div>`;
   eveille = une; return h;
 }
@@ -29,7 +29,7 @@ function table(t) {
   if (t && t.final) { const f = t.final, g = f.gens; return `<div style="padding-top:10px">${plateauReve({ tomb: f.tomb, sout: f.sout, monde: f.monde }, g.map(x => ({ ...x, photo: '' })), false)}</div>`; }
   if (!t || !t.pilier) return `<div class="attente">${carte(faceDos(), '', { e: COULEURS.Dragon })}<p class="it">Rien sur la table.</p></div>`;
   const p = t.pilier, bt = (c, h, cl = '') => `<button class="pose ${cl} ${vues.has(c.id) ? '' : 'arrive'}" style="${placer(c.pos)}" data-c="${c.id}" aria-label="${esc(c.nom || '')}">${h}</button>`;
-  const h = `<h2>${esc(t.nom || '\u00a0')}</h2><div class="fleur">${rosace}${bt(p, carte(p.nom ? faceChimere(p, t.roy) : faceDos(), faceLame(p.lame ?? 2), { e: COULEURS.Pilier, dos: !p.nom }))}${t.c.map(c => c.trou ? '' : bt(c, carte(faceChimere(c, t.roy), '', { e: COULEURS[c.type] }))).join('')}</div>`; setTimeout(() => t.c.forEach(c => vues.add(c.id)), 1000); vues.add('pilier'); return h;
+  const h = `<h2>${esc(t.nom || '\u00a0')}</h2><div class="fleur">${rosace}${bt(p, carte(p.nom ? faceChimere(p, t.roy) : faceDos(), faceLame(p.lame ?? 2), { e: COULEURS.Pilier, dos: !p.nom }))}${t.c.map(c => c.trou ? '' : bt(c, carte(faceChimere(c, t.roy), '', { e: COULEURS[c.type] }) + (c.feu ? '<i class="lueur"></i>' : ''))).join('')}</div>`; setTimeout(() => t.c.forEach(c => vues.add(c.id)), 1000); vues.add('pilier'); return h;
 }
 /* Ce que lui seul doit voir. */
 function secret(c) {
