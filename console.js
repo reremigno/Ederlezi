@@ -351,5 +351,5 @@ if (!lire('ederlezi-conteur', 0) && !E.dragons.length) {
   $('.tete').hidden = true; teinter(); $('#vue').innerHTML = fr(`<div class="seuil"><img src="img/theatre/affiche.webp" width="900" height="1359" alt="Un théâtre de papier : au bord d’un lac, un voyageur dont l’ombre est celle d’un dragon."><div><h1>Ederlezi</h1><p class="it">Un hommage à Chimères, le jeu de rôle de <span style="white-space:nowrap">Jean-Luc Bizien</span>, Valérie&nbsp;Bizien, Frédéric&nbsp;Weil et Stéphane&nbsp;Adamiak</p><p>Cette console dévoile toute la campagne. Un joueur n’y entre pas : il scanne le code que lui montre le conteur.</p><div class="rang" style="justify-content:center"><button class="b plein" id="cont">Je suis le conteur</button><a class="b" style="text-decoration:none;display:inline-flex;align-items:center" href="joueur.html">Je suis joueur</a></div></div></div>`);
   $('#cont').onclick = () => { ecrire('ederlezi-conteur', 1); $('.tete').hidden = false; rendre(); brancher(); };
 } else { rendre(); brancher(); }
-/* ponts vers la régie, chargée ensuite */
+/* ponts vers les coulisses (regie.js), chargées ensuite */
 function montrerE(m, v) { if (typeof suivreE === 'function') suivreE(m, v); }

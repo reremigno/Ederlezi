@@ -1,7 +1,4 @@
 /* Ederlezi · la table au-dessus du vide */
-@font-face{font-family:Fell;src:url(fonts/im-fell-dw-pica-latin-400-normal.woff2) format('woff2');font-display:swap}
-@font-face{font-family:Fell;font-style:italic;src:url(fonts/im-fell-dw-pica-latin-400-italic.woff2) format('woff2');font-display:swap}
-@font-face{font-family:FellSC;src:url(fonts/im-fell-dw-pica-sc-latin-400-normal.woff2) format('woff2');font-display:swap}
 :root{--fond:#17161f;--ac:#b9b3cf;--clair:#efe7d6;--doux:#b8b0a6;--carton:#faf5e9;--encre:#2a2420;--filet:color-mix(in srgb,var(--ac) 34%,transparent);--voile:color-mix(in srgb,var(--ac) 9%,var(--fond));--nuit:color-mix(in srgb,var(--fond) 62%,#08070c);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -121,7 +118,8 @@ main>.courrier{display:flex;gap:12px;align-items:center;justify-content:space-be
 .coche{display:inline-flex;gap:8px;align-items:center}.coche input{width:20px;height:20px;accent-color:var(--ac)}input[type=range]{padding:0;accent-color:var(--ac);border:0;background:none}
 .ambi{display:grid;grid-template-columns:70px 1fr;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--filet);padding:9px 0;line-height:1.2}.ambi small{display:block;color:var(--doux);font-size:15px}.ambi.la{background:var(--voile)}
 .lien{background:none;border:0;padding:0;text-decoration:underline;color:var(--ac)}
-#yt{position:fixed;left:12px;bottom:12px;z-index:54;width:256px;height:200px;background:#000;border:1px solid var(--ac)}#yt iframe{width:100%;height:100%;border:0;display:block}
+#yt{position:fixed;left:12px;bottom:12px;z-index:56;width:272px;background:var(--fond);border:1px solid var(--ac);box-shadow:0 12px 50px rgba(0,0,0,.6)}#yt iframe{width:100%;height:204px;border:0;display:block}#yt .poignee{padding:2px 4px 2px 12px;font-size:17px}#yt .poignee .b{border:0}
+.poignee{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.glisse .poignee{cursor:grabbing}.glisse iframe{pointer-events:none}
 @media (max-width:999px){#yt{bottom:70px}#regie{inset:auto 8px 66px 8px;width:auto;max-height:calc(100dvh - 140px)}}
 
 /* une chimère illustrée : la scène, le rideau du Royaume, puis le cartouche */
