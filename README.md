@@ -30,6 +30,7 @@ Le bouton **Coulisses**, en haut, ouvre l’écran des joueurs (à glisser sur l
 - **Îles** : la traversée du Royaume du Rêve.
 - **Livret** : les règles et l’index des Lames.
 - **Table** : les téléphones, la sauvegarde.
+- Sur le téléphone, l’onglet **La table** garde la trame : la fleur telle qu’elle est chez le conteur, et les Lames découvertes, rêve par rêve et Royaume par Royaume. Les Lames encore cachées ne sont jamais envoyées.
 
 ## Les Lames
 

@@ -1,7 +1,7 @@
 /* Ederlezi · l’écran des joueurs, à glisser sur le vidéoprojecteur. Il ne montre que ce que la console lui envoie. */
 'use strict';
 let NUIT = 0, M = null, avant = '', vues = null, reve = null; const CANAL = 'BroadcastChannel' in window ? new BroadcastChannel('ederlezi-ecran') : null;
-const fleur = t => `<div class="fleur">${rosace}${[t.pilier, ...t.c].filter(c => !c.trou).map(c => `<div class="pose ${vues && !vues.has(c.id) ? 'arrive' : ''}" style="${placer(c.pos)}">${c.nom ? carte(faceChimere(c, t.roy), '', { e: COULEURS[c.type] }) + (c.feu ? '<i class="lueur"></i>' : '') : carte(faceLame(c.lame), '', { e: COULEURS.Pilier })}</div>`).join('')}</div>`;
+const fleur = t => `<div class="fleur">${rosace}${[t.pilier, ...t.c].filter(c => !c.trou).map(c => `<div class="pose ${vues && !vues.has(c.id) ? 'arrive' : ''}" style="${placer(c.pos)}">${c.nom ? carte(faceChimere(c, t.roy), '', { e: COULEURS[c.type] }) + (c.feu ? '<i class="lueur"></i>' : '') + (c.l != null ? `<span class="marque"><i>${c.l}</i></span>` : '') : carte(faceLame(c.lame), '', { e: COULEURS.Pilier })}</div>`).join('')}</div>`;
 function corps(m) {
   const t = m.t, v = m.vue || {};
   switch (m.mode) {
