@@ -36,7 +36,7 @@ main{padding:18px 16px 90px;max-width:1500px;margin:0 auto}
 .plat{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.1,.2,1)}
 .tournee>.plat{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--carton);border-radius:3.2cqw;padding:3.4cqw;box-shadow:0 .6cqw 3cqw rgba(0,0,0,.45);overflow:hidden}
-.face.dos{transform:rotateY(180deg)}
+.face.dos{transform:rotateY(180deg);visibility:hidden}.face{transition:visibility 0s .3s}.tournee>.plat>.avant{visibility:hidden}.tournee>.plat>.dos{visibility:visible}
 .cadre{position:relative;height:100%;border:max(1px,.55cqw) solid currentColor;outline:max(.5px,.25cqw) solid currentColor;outline-offset:-1.9cqw;text-align:center;display:flex;flex-direction:column;align-items:center;padding:4.5cqw 5cqw}
 .cadre svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;width:100%;height:100%;display:block}.cadre .v{opacity:.5}.cadre .n{fill:currentColor}
 .hautC{font:6.2cqw/1.1 FellSC,serif;letter-spacing:.06em}.art{flex:1;min-height:0;width:78%;padding:2cqw 0}.art.illu{width:calc(100% + 4cqw);padding:1.5cqw 0}.art img{width:100%;height:100%;object-fit:cover;display:block}
