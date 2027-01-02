@@ -74,7 +74,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-z]')) { zoom = null; return dessiner(); }
   const c = e.target.closest('[data-c]'); if (c && M.t) { const s = ailleurs && M.h && M.h.r.find(x => x.roy === ailleurs) || M.t, q = [s.pilier, ...s.c].find(x => x.id === c.dataset.c); if (q && q.nom) { zoom = q; dessiner(); } }
 });
-document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button]')) { e.preventDefault(); e.target.click(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && zoom) { zoom = null; return dessiner(); } if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button]')) { e.preventDefault(); e.target.click(); } });
 const ici = () => LIEN && ACCES.d && LIEN.envoyer(ACCES.d + '.r', { la: Date.now() });
 async function suivre() {
   if (!ACCES) return dessiner(); dessiner(); if (!RELAIS.possible()) return;

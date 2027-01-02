@@ -76,3 +76,7 @@
 .papier.bougie #regie{filter:drop-shadow(0 6px 18px rgba(0,0,0,.7))}
 .bougie .tete h1::before,.papier.bougie #vue:not(:has(.seuil))::after{filter:drop-shadow(0 0 .7px #e8d6ae) drop-shadow(0 0 .7px #e8d6ae)}
 @media(max-width:999px){.papier .tete h1::before{width:24px;height:38px;margin:-4px 7px -7px 0}}
+.papier nav #regieB{border-left:0}.papier nav #regieB::before{content:'';display:inline-block;width:1px;height:.8em;background:var(--filet);margin-right:12px;vertical-align:-1px}.papier nav #regieB.chante{color:var(--rouge)}.conduite{margin-top:34px;padding-top:26px;background:var(--i-trait-fort) 0 0/100% 8px no-repeat}#anach{scroll-margin-top:76px}
+.famT{margin:18px 0 0}.famT+p{margin:0 0 8px}.fam{display:grid;grid-template-columns:88px 1fr;gap:4px 12px;align-items:baseline;padding:7px 0;border-bottom:1px solid rgba(120,90,50,.25)}.fam>b{font:400 17px/1.2 FellSC,serif;color:var(--rouge)}.fam span{display:flex;flex-wrap:wrap;gap:4px 12px}.fam .b{min-height:34px;padding:4px 8px}.familles .rang{margin-top:12px}
+@media(max-width:999px){.papier nav #regieB::before{display:none}.papier nav button{font-size:16px;letter-spacing:-.01em}}
+@media(max-width:999px){.papier nav button{font-size:15.5px;white-space:nowrap;padding-left:0;padding-right:0}#regieB span{display:none}}
