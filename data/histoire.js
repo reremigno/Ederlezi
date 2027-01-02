@@ -120,14 +120,15 @@ window.VIE = {
 21:['Il achève ce pour quoi il était venu. Lui laisser dire quoi.','Il a tout réussi, et n’a manqué à personne.']
 };
 
-/* L’âge donne le ton. Première valeur : âge au début de la décennie. */
+/* Le temps passe autour de lui, pas sur lui. Première valeur : années écoulées depuis son éveil. */
 window.AGES = [
-[0,'L’enfance','Tout est grand. Demander une odeur, une peur, la voix de quelqu’un.'],
-[10,'L’apprentissage','On le place, on le marie, on l’arme. Demander qui a décidé pour lui.'],
-[20,'La force de l’âge','Il choisit enfin quelque chose. Demander à quoi il a renoncé.'],
-[30,'Le métier','Ses mains savent sans lui. Faire décrire un geste précis.'],
-[40,'Les comptes','On dépend de lui. Demander qui, et s’il s’en plaint.'],
-[50,'La fatigue','Il raconte déjà, on l’écoute moins. Demander ce qu’il ne raconte jamais.'],
-[60,'La vieillesse','Les autres sont partis. Demander qui reste.'],
-[80,'L’âge impossible','Plus personne ne vit si vieux, et son visage n’a pas changé. Demander comment il le cache, et qui a commencé à s’en apercevoir.']
+[0,'L’éveil','Il ouvre les yeux, adulte, et il sait. Demander où il est, et qui l’a vu arriver.'],
+[10,'Les débuts','Il a un toit et des habitudes. Demander qui lui a fait une place.'],
+[20,'Le soupçon','Les autres ont vieilli. Demander qui a remarqué que lui n’avait pas changé.'],
+[30,'Le départ','Il vaut mieux partir. Demander ce qu’il laisse, et s’il rejoint la Caravane.'],
+[40,'Les feux','La Caravane s’est arrêtée au bord de la route. Demander qui lui tend un bol. Une seule fois, ajouter un marcheur resté loin derrière, avec son chien.'],
+[50,'Un autre nom','Il recommence ailleurs. Demander sous quel nom.'],
+[60,'Les absents','Ceux qu’il a connus au début sont morts. Demander ce qu’il garde d’eux.'],
+[80,'La légende','On raconte son histoire devant lui, de travers. Demander ce qu’on y a ajouté.'],
+[110,'Le temps long','Il ne compte plus les années. Demander ce qui peut encore le surprendre.']
 ];

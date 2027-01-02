@@ -16,7 +16,7 @@ function dessiner() {
 }
 let eveille;
 function lame(d) {
-  const une = d.dons.length > 0, h = `<div class="maCarte" data-tour role="button" tabindex="0" aria-label="Retourner ma Lame">${carte(faceDragon({ ...d, photo: M.v && M.v.photo }), d.lame != null ? faceLame(d.lame) : '', { e: COULEURS.Dragon, dos: tourne })}</div>${d.jouee ? '<p class="it doux">Elle s’est tue, pour l’instant.</p>' : ''}
+  const une = d.eveil ?? d.dons.length > 0, h = `<div class="maCarte" data-tour role="button" tabindex="0" aria-label="Retourner ma Lame">${carte(faceDragon({ ...d, photo: M.v && M.v.photo }), d.lame != null ? faceLame(d.lame) : '', { e: COULEURS.Dragon, dos: tourne })}</div>${d.jouee ? '<p class="it doux">Elle s’est tue, pour l’instant.</p>' : ''}
   ${etoile({ ...d, eveil: une, nait: une && eveille === false })}${d.reste ? `<p class="it doux">${d.reste > 1 ? 'Des lumières attendent d’être confiées.' : 'Une lumière attend d’être confiée.'}</p>` : ''}
   <div class="sait">${[...d.apt, ...d.tal].map(x => `<p>${esc(x.n)} ${'•'.repeat(x.r)}</p>`).join('')}${d.dons.map(x => `<p><b>${esc(x.n)}</b> ${'•'.repeat(x.r)}<br><span class="doux">${esc(x.t)}</span></p>`).join('')}</div>`;
   eveille = une; return h;
@@ -26,7 +26,7 @@ function souvenirs(d) {
   return [...d.vies].reverse().map((v, i) => (i ? '<h2 style="margin-top:36px">Un autre Royaume</h2>' : '<h2>Ce qui me revient</h2>') + v.map(x => x.map(c => `<div class="mem">${carte(faceLame(c.n, c.env), '', { e: COULEURS.Lame })}<div><p class="an">${c.an}</p>${c.x ? `<p>${esc(c.x)}</p>` : `<p class="it doux">${esc(LAMES[c.n].nom)}</p>`}${c.don ? `<p><b>${esc(c.don)}</b></p>` : ''}</div></div>`).join('')).join('<p class="it doux" style="margin:16px 0 6px">puis une autre vie</p>')).join('');
 }
 function table(t) {
-  if (t && t.final) { const f = t.final, g = f.gens; return `<div style="padding-top:10px">${plateauReve({ tomb: f.tomb, sout: f.sout, monde: f.monde }, g.map(x => ({ ...x, photo: '' })), false)}</div>`; }
+  if (t && t.final) { const f = t.final, g = f.gens; return `<div style="padding-top:10px">${plateauReve({ tomb: f.tomb, sout: f.sout, monde: f.monde, joint: f.joint }, g.map(x => ({ ...x, photo: '' })), false)}</div>`; }
   if (!t || !t.pilier) return `<div class="attente">${carte(faceDos(), '', { e: COULEURS.Dragon })}<p class="it">Rien sur la table.</p></div>`;
   const T = M.h && M.h.r || [], autre = ailleurs && T.find(x => x.roy === ailleurs && x.roy !== t.roy); if (autre) t = autre;
   const p = t.pilier, bt = (c, h, cl = '') => `<button class="pose ${cl} ${vues.has(c.id) ? '' : 'arrive'}" style="${placer(c.pos)}" data-c="${c.id}" aria-label="${esc(c.nom || '')}">${h}</button>`;

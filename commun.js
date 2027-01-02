@@ -27,15 +27,18 @@ const faceDragon = d => `${d.photo && d.lame != null ? `<div class="fondL" aria-
 const faceDos = () => '<div class="dosC"></div>';
 const carte = (avant, dos, o = {}) => `<div class="carte ${o.cl || ''} ${o.dos ? 'tournee' : ''}" style="--e:${o.e || COULEURS.Lame}" ${o.attr || ''}><div class="plat"><div class="face avant">${avant}</div><div class="face dos">${dos || faceDos()}</div></div></div>`;
 
-/* Le chemin du Royaume du Rêve, de 21 à 0, en pourcentage du plateau. */
-const CHEMIN = (() => { const P = {}; [[21, 20, 19, 18, 17, 16], [15, 14, 13, 12, 11, 10], [9, 8, 7, 6, 5], [4, 3, 2, 1, 0]].forEach((l, r) => l.forEach((n, i) => { let x = 9.5 + i * 16.2; if (r % 2) x = 100 - x; P[n] = [x, 13 + r * 24.5 + 1.3 * Math.sin(i * 1.3 + r)]; })); return P; })();
+/* Les îles du Royaume du Rêve, en cercle : 21 en haut, puis 20 à sa droite, et ainsi de suite. Le Mat se pose contre le Monde, puis glisse dessous. */
+const cercle = (rx, ry, h, n) => { const S = []; for (let i = 0; i <= 2000; i++) { const a = -Math.PI / 2 + i / 2000 * 2 * Math.PI, u = Math.cos(a), v = Math.sin(a); S.push([50 + rx * Math.sign(u) * Math.abs(u) ** (2 / n), h / 2 + ry * Math.sign(v) * Math.abs(v) ** (2 / n)]); }
+  const L = [0]; for (let i = 1; i < S.length; i++) L.push(L[i - 1] + Math.hypot(S[i][0] - S[i - 1][0], S[i][1] - S[i - 1][1]));
+  const P = {}; for (let k = 0; k < 22; k++) { const but = L[2000] * k / 22, i = L.findIndex(x => x >= but); P[k < 21 ? 21 - k : 0] = [S[i][0], S[i][1] / h * 100]; } return P; };
+const CHEMIN = cercle(43.5, 51, 120, 2.5), CHEMIN_L = cercle(46, 21, 56, 3);
 const SUITE = { 20: 'toutes', 19: 'Denier', 18: 'Denier', 17: 'Denier', 16: 'Bâton', 15: 'Coupe', 14: 'Épée', 13: '', 12: 'Coupe', 11: 'Épée', 10: 'Bâton', 9: 'toutes', 8: 'Épée', 7: 'Bâton', 6: 'Coupe', 5: 'Denier', 4: 'Épée', 3: 'Coupe', 2: 'Bâton', 1: 'toutes', 0: '', 21: '' };
 const TEINTE = { 'Bâton': '#3f5137', Coupe: '#2f5f73', 'Épée': '#474d57', Denier: '#8a5a12', toutes: '#6b5a7a', '': '#7a1f1f' };
-function plateauReve(f, gens, clic) {
-  const pts = []; for (let n = 21; n >= 0; n--) pts.push(CHEMIN[n]);
-  let d = ''; pts.forEach((p, i) => { if (!i) d += `M${p[0]} ${p[1]}`; else if (Math.abs(p[1] - pts[i - 1][1]) > 10) { const s = pts[i - 1][0] > 50 ? 9 : -9; d += `C${pts[i - 1][0] + s} ${pts[i - 1][1]} ${p[0] + s} ${p[1]} ${p[0]} ${p[1]}`; } else d += `L${p[0]} ${p[1]}`; });
-  return `<div class="chemin"><svg class="fil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>` + Object.keys(CHEMIN).map(Number).sort((a, b) => b - a).map(n => { const [x, y] = CHEMIN[n], t = f.tomb.includes(n), g = gens.filter(q => q.pos === n);
-    return `<button class="ile ${t ? 'tombee' : ''} ${f.sout.includes(n) ? 'soutenue' : ''}" style="left:${x}%;top:${y}%" ${clic ? `data-ile="${n}"` : 'tabindex="-1"'} aria-label="${esc(LAMES[n].nom)}${t ? ', île tombée' : ''}">${t ? `<i class="trou">${n}</i>` : carte(faceLame(n), '', { e: TEINTE[SUITE[n]], cl: 'mini' }) + '<i class="roc"></i>'}${g.length || f.monde === n ? `<span class="pions">${f.monde === n ? '<b class="pion monde" title="Le Monde">✦</b>' : ''}${g.map(q => `<b class="pion ${q.camp}" title="${esc(q.nom)}">${q.photo ? `<img src="${q.photo}" alt="">` : esc((q.nom || '?')[0])}</b>`).join('')}</span>` : ''}</button>`; }).join('') + '</div>';
+function plateauReve(f, gens, clic, large) {
+  const C = { ...(large ? CHEMIN_L : CHEMIN) }, d = 'M' + Array.from({ length: 21 }, (_, i) => C[21 - i].map(x => x.toFixed(1)).join(' ')).join('L') + 'L' + C[21].join(' ');
+  if (f.joint) C[0] = [C[21][0] - (large ? 2.6 : 3.2), C[21][1] - 1.6];
+  return `<div class="chemin"><svg class="fil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>` + Object.keys(CHEMIN).map(Number).sort((a, b) => b - a).map(n => { const [x, y] = C[n], t = f.tomb.includes(n), g = gens.filter(q => q.pos === n);
+    return `<button class="ile ${t ? 'tombee' : ''} ${f.sout.includes(n) ? 'soutenue' : ''} ${n === 0 && f.joint ? 'sous' : ''}" style="left:${x}%;top:${y}%" ${clic ? `data-ile="${n}"` : 'tabindex="-1"'} aria-label="${esc(LAMES[n].nom)}${t ? ', île tombée' : ''}">${t ? `<i class="trou">${n}</i>` : carte(faceLame(n), '', { e: TEINTE[SUITE[n]], cl: 'mini' }) + (n === 0 && f.joint ? '' : '<i class="roc"></i>')}${g.length || f.monde === n ? `<span class="pions">${f.monde === n ? '<b class="pion monde" title="Le Monde">✦</b>' : ''}${g.map(q => `<b class="pion ${q.camp}" title="${esc(q.nom)}">${q.photo ? `<img src="${q.photo}" alt="">` : esc((q.nom || '?')[0])}</b>`).join('')}</span>` : ''}</button>`; }).join('') + '</div>';
 }
 /* La fleur : cartes posées selon le schéma, 7 × 12 unités dans un plateau de 60 × 70. */
 const placer = p => `left:${((p[0] + 30) / 60 * 100).toFixed(2)}%;top:${((p[1] + 35.2) / 70 * 100).toFixed(2)}%;--r:${p[2]}deg`;

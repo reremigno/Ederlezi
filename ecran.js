@@ -11,7 +11,7 @@ function corps(m) {
     case 'souvenir': return `<div class="souv"><div class="une">${carte(faceLame(v.n, v.env), '', { e: COULEURS.Lame })}</div><div><p class="qui">${esc(v.nom)}</p><p class="an">${v.an}</p>${v.dit ? `<p class="dit">« ${esc(v.dit)} »</p>` : ''}</div></div>`;
     case 'chimere': return `<div class="une">${carte(faceChimere(v, m.roy), '', { e: COULEURS[v.type] })}</div>`;
     case 'lame': return `<div class="une">${carte(faceLame(v.n, v.env), '', { e: COULEURS.Lame })}</div>`;
-    case 'table': if (t && t.final) return plateauReve(t.final, t.final.gens.map(g => ({ ...g, photo: '' })), false); if (!t || !t.pilier) return corps({ mode: 'titre' });
+    case 'table': if (t && t.final) return plateauReve(t.final, t.final.gens.map(g => ({ ...g, photo: '' })), false, true); if (!t || !t.pilier) return corps({ mode: 'titre' });
       return `<div class="duo">${fleur(t)}${v.nom ? `<div class="une">${carte(faceChimere(v, t.roy), '', { e: COULEURS[v.type] })}</div>` : ''}</div>`;
     default: return '';
   }
