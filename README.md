@@ -24,7 +24,7 @@ L’écran des joueurs s’ouvre depuis le volet **Table** : une seconde fenêtr
 
 ## Les volets
 
-- **Souvenirs** : les Dragons, leur Lame, le tirage des vies, leur feuille, et l’histoire de France, décennie par décennie.
+- **Souvenirs** : les Dragons, leur Lame, le tirage des vies, leur fiche, et l’histoire de France, décennie par décennie.
 - **Royaumes** : les quatre Royaumes et le Royaume du Rêve, ouvert par l’arcane du Monde. Les chimères y sont posées selon le schéma ; toucher une carte l’agrandit, la toucher encore la retourne. Dessous, le fil des heures, les anachronismes, les clés et le scénario.
 - **Table** : les téléphones, l’écran des joueurs, la lumière, la sauvegarde.
 - **Livrets** : les règles, les PDF et l’index des Lames.

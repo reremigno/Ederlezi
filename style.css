@@ -129,9 +129,7 @@ main>.courrier{display:flex;gap:12px;align-items:center;justify-content:space-be
 .pose.pile .chim.illu img{filter:brightness(.5)}.pose.pile .chim.illu .nomC{background:color-mix(in srgb,var(--ac) 20%,var(--fond))}
 .etoile{display:block;width:100%;max-width:220px;margin:0 auto 12px;overflow:visible}.etoile .tri{transition:opacity .6s}.etoile path{fill:none;stroke:var(--t);stroke-width:2.4;stroke-linejoin:round}.etoile circle{fill:var(--fond);stroke:var(--t);stroke-width:2.2}.etoile circle.vif{fill:var(--t);filter:drop-shadow(0 0 5px var(--t))}.etoile circle.plus{fill:var(--clair);stroke:none}.etoile .voile{opacity:.12}
 .etoile.une .t1{transform:rotate(40deg)}.etoile.une .t2{transform:rotate(80deg)}
-.etoile.trois .t0{transform:translate(0,-50px) scale(.5)}.etoile.trois .t1{transform:translate(-54px,38px) scale(.5)}.etoile.trois .t2{transform:translate(54px,38px) scale(.5)}.etoile.trois path{stroke-width:4}.etoile.trois circle{stroke-width:3.4}.etoile.trois .tri circle{r:13px}
-@keyframes t0{from{transform:translate(0,-50px) scale(.5)}}@keyframes t1{from{transform:translate(-54px,38px) scale(.5) rotate(0deg)}}@keyframes t2{from{transform:translate(54px,38px) scale(.5) rotate(0deg)}}
-@media(prefers-reduced-motion:no-preference){.etoile.nait .t0{animation:t0 2.6s ease-in-out}.etoile.nait .t1{animation:t1 2.6s ease-in-out}.etoile.nait .t2{animation:t2 2.6s ease-in-out}}
+.traits{text-align:center;margin:0 0 12px}.traits span{margin:0 .4em}
 .consigneG{white-space:pre-wrap;font:inherit;max-height:340px;overflow:auto;background:var(--voile);border:1px solid var(--filet);padding:14px;margin:0 0 10px}
 .paliers{display:grid;gap:8px;margin-bottom:12px}.paliers .b{text-align:left}.paliers .b.sel b{color:inherit}
 .seuil{display:flex;gap:6vw;align-items:center;justify-content:center;min-height:calc(100dvh - 60px);text-align:center}.seuil img{display:block;height:min(88dvh,900px);width:auto;border-radius:6px;box-shadow:0 14px 50px rgba(0,0,0,.55)}.seuil>div{max-width:380px}.seuil h1{font-size:54px;line-height:1;margin:0 0 4px}

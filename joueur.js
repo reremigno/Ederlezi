@@ -14,12 +14,10 @@ function dessiner() {
   $('#vue').innerHTML = fr(h) + (zoom ? fr(grande(zoom)) : '');
   secret(d && d.conf); illustrer();
 }
-let eveille;
 function lame(d) {
-  const une = d.eveil ?? d.dons.length > 0, h = `<div class="maCarte" data-tour role="button" tabindex="0" aria-label="Retourner ma Lame">${carte(faceDragon({ ...d, photo: M.v && M.v.photo }), d.lame != null ? faceLame(d.lame) : '', { e: COULEURS.Dragon, dos: tourne })}</div>${d.jouee ? '<p class="it doux">Elle s’est tue, pour l’instant.</p>' : ''}
-  ${etoile({ ...d, eveil: une, nait: une && eveille === false })}${d.reste ? `<p class="it doux">${d.reste > 1 ? 'Des lumières attendent d’être confiées.' : 'Une lumière attend d’être confiée.'}</p>` : ''}
+  return `<div class="maCarte" data-tour role="button" tabindex="0" aria-label="Retourner ma Lame">${carte(faceDragon({ ...d, photo: M.v && M.v.photo }), d.lame != null ? faceLame(d.lame) : '', { e: COULEURS.Dragon, dos: tourne })}</div>${d.jouee ? '<p class="it doux">Elle s’est tue, pour l’instant.</p>' : ''}
+  ${etoile(d)}<p class="traits">${['Volonté', 'Instinct', 'Sensibilité'].map((n, i) => `<span style="color:${TEINTES[i]}">${n}</span>`).join(' ')}</p>${d.reste ? `<p class="it doux">${d.reste > 1 ? 'Des lumières attendent d’être confiées.' : 'Une lumière attend d’être confiée.'}</p>` : ''}
   <div class="sait">${[...d.apt, ...d.tal].map(x => `<p>${esc(x.n)} ${'•'.repeat(x.r)}</p>`).join('')}${d.dons.map(x => `<p><b>${esc(x.n)}</b> ${'•'.repeat(x.r)}<br><span class="doux">${esc(x.t)}</span></p>`).join('')}</div>`;
-  eveille = une; return h;
 }
 function souvenirs(d) {
   if (!d.vies.length) return '<div class="attente"><p class="it">Rien encore. Une odeur, peut-être.</p></div>';
