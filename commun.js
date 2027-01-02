@@ -2,12 +2,12 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 /* espaces insécables françaises, hors des balises */
-const fr = h => String(h).replace(/(<[^>]*>)|([^<]+)/g, (m, b, t) => b ? b : t.replace(/'/g, '’').replace(/« ?/g, '«\u00a0').replace(/ ?»/g, '\u00a0»').replace(/ :/g, '\u00a0:').replace(/ ([;!?])/g, '\u202f$1').replace(/(\d) (ans|h|min|%)(?![a-zà-ÿ])/g, '$1\u00a0$2'));
+const fr = h => String(h).replace(/(<[^>]*>)|([^<]+)/g, (m, b, t) => b ? b : t.replace(/'/g, '’').replace(/«\s*/g, '«\u00a0').replace(/\s*»/g, '\u00a0»').replace(/ :/g, '\u00a0:').replace(/ ([;!?])/g, '\u202f$1').replace(/(\d) (ans|h|min|%)(?![a-zà-ÿ])/g, '$1\u00a0$2'));
 const COULEURS = { Pilier: '#7a1f1f', Personnage: '#2f3e52', Lieu: '#3f5137', 'Événement': '#7a4a14', Dragon: '#4f3f63', Lame: '#6b5a7a' };
 const ACCENTS = { eresi: ['#1d2233', '#aab4d0'], elesi: ['#0f2b37', '#8cc4d8'], resy: ['#2e220f', '#e2b45f'], ederlezi: ['#1a2618', '#a8c48e'], reve: ['#241a33', '#d9a0c0'], vide: ['#17161f', '#b9b3cf'] };
 /* Sur papier, chaque Royaume a son encre. */
 const ENCRES = { eresi: '#4d3566', elesi: '#17566a', resy: '#85500d', ederlezi: '#3c5a22', reve: '#7d2b57', vide: '#8e2a1e' };
-const teinter = r => { const a = document.body && document.body.classList.contains('papier') ? document.body.classList.contains('bougie') ? ['#24170d', r && ACCENTS[r] ? ACCENTS[r][1] : '#e0a870'] : ['#e5d5b2', ENCRES[r] || ENCRES.vide] : ACCENTS[r] || ACCENTS.vide; document.documentElement.style.setProperty('--fond', a[0]); document.documentElement.style.setProperty('--ac', a[1]); const m = $('meta[name=theme-color]'); if (m) m.content = a[0]; };
+const teinter = r => { const a = document.body && document.body.classList.contains('papier') ? ['#e5d5b2', ENCRES[r] || ENCRES.vide] : ACCENTS[r] || ACCENTS.vide; document.documentElement.style.setProperty('--fond', a[0]); document.documentElement.style.setProperty('--ac', a[1]); const m = $('meta[name=theme-color]'); if (m) m.content = document.body && document.body.classList.contains('bougie') ? '#150a05' : a[0]; };
 
 /* Illustrations facultatives des chimères : img/chimeres/eresi-la-necropole.webp. Absentes, le dessin au trait reste. */
 const ILLU = {};
@@ -23,7 +23,7 @@ const imgL = n => `<img class="grav" src="${LAMES[n].img}" alt="" draggable="fal
 const faceLame = (n, env) => `<div class="lame ${env ? 'env' : ''}">${imgL(n)}<div class="leg">${LAMES[n].rom}${n === 13 ? '' : ' ' + esc(LAMES[n].nom)}</div></div>`;
 const faceChimere = (c, roy) => `<div class="cadre chim"><div class="hautC">${esc(c.type)}</div><div class="art" ${roy ? `data-i="img/chimeres/${roy}-${c.id}.webp"` : ''}><svg viewBox="-4 -4 108 108" aria-hidden="true">${c.ic}</svg></div><div class="nomC">${esc(c.nom)}</div><div class="txtC">${c.txt.map(x => `<p>${esc(x)}</p>`).join('')}</div></div>`;
 /* La Lame personnelle d’un Dragon : son visage, son nom, son métier, son âge, et l’arcane choisi. */
-const faceDragon = d => `<div class="cadre perso"><div class="hautC">${d.lame != null ? LAMES[d.lame].rom : '&nbsp;'}</div><div class="portrait">${d.photo ? `<img src="${d.photo}" alt="">` : d.lame != null ? imgL(d.lame) : ''}${d.photo && d.lame != null ? `<span class="medaillon">${imgL(d.lame)}</span>` : ''}</div><div class="nomC">${esc(d.nom || 'Sans nom')}</div><div class="txtC"><p>${esc([d.metier, d.age ? d.age + ' ans' : ''].filter(Boolean).join(', '))}</p></div><div class="piedC">${d.lame != null ? esc(LAMES[d.lame].nom) : ''}</div></div>`;
+const faceDragon = d => `${d.photo && d.lame != null ? `<div class="fondL" aria-hidden="true">${imgL(d.lame)}</div>` : ''}<div class="cadre perso"><div class="hautC">${d.lame != null ? LAMES[d.lame].rom : '&nbsp;'}</div><div class="portrait">${d.photo ? `<img src="${d.photo}" alt="">` : d.lame != null ? imgL(d.lame) : ''}</div><div class="nomC">${esc(d.nom || 'Sans nom')}</div><div class="txtC"><p>${esc([d.metier, d.age ? d.age + ' ans' : ''].filter(Boolean).join(', '))}</p></div><div class="piedC">${d.lame != null ? esc(LAMES[d.lame].nom) : ''}</div></div>`;
 const faceDos = () => '<div class="dosC"></div>';
 const carte = (avant, dos, o = {}) => `<div class="carte ${o.cl || ''} ${o.dos ? 'tournee' : ''}" style="--e:${o.e || COULEURS.Lame}" ${o.attr || ''}><div class="plat"><div class="face avant">${avant}</div><div class="face dos">${dos || faceDos()}</div></div></div>`;
 
